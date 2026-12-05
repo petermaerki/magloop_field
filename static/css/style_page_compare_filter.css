@@ -27,13 +27,33 @@
 #page_compare details#filter td:first-child {
     border-top: 1px solid rgb(226 232 240);
     border-bottom: 1px solid rgb(226 232 240);
-    padding: 0.25rem 1rem;
+    width: 1%;
+    padding: 0.25rem 0.25rem;
+    white-space: nowrap;
+}
+
+#page_compare details#filter td:nth-child(2) {
+    border-top: 1px solid rgb(226 232 240);
+    border-bottom: 1px solid rgb(226 232 240);
+    width: 1%;
+    padding: 0.25rem 0.25rem;
+    white-space: nowrap;
 }
 
 #page_compare details#filter td:last-child {
     border-top: 1px solid rgb(226 232 240);
     border-bottom: 1px solid rgb(226 232 240);
     padding: 0.25rem 1rem;
+    width: 99%;
+}
+
+#page_compare details#filter td:nth-child(2) .filter-select-action {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: -webkit-link;
+    cursor: pointer;
+    text-decoration: underline;
 }
 
 #page_compare details#filter td:last-child label {

@@ -458,15 +458,17 @@ def load_compare() -> None:
 
     redraw()
 
+    def update_filter():
+        fw.apply_filter()
+        fw.filter.update_grey_states()
+        redraw()
+        fw.filter.dump()
+
     def on_checkbox_change(checkbox: webui_filter.Checkbox, elem_input) -> None:
         try:
             print("checked_brands", checkbox, elem_input.checked)
             checkbox.set_checked(checked=elem_input.checked)
-            fw.apply_filter()
-            fw.filter.update_grey_states()
-            redraw()
-
-            fw.filter.dump()
+            update_filter()
         except Exception as e:
             print(f"Error in on_checkbox_change(): {e!r}")
 
@@ -477,6 +479,33 @@ def load_compare() -> None:
         td_label = document.createElement("td")
         tr.appendChild(td_label)
         td_label.textContent = category_stat.category.value
+        td_actions = document.createElement("td")
+        tr.appendChild(td_actions)
+
+        for action_text, checked in (("all", True), ("none", False)):
+            button = document.createElement("button")
+            button.type = "button"
+            button.className = "filter-select-action"
+            button.textContent = action_text
+
+            def make_action_handler(category_stat, checked):
+                def handler(_event):
+                    category_stat.updated_checked(
+                        set_checked=(
+                            {checkbox.name for checkbox in category_stat.checkboxes}
+                            if checked
+                            else set()
+                        )
+                    )
+                    update_filter()
+
+                return handler
+
+            button.onclick = create_proxy(make_action_handler(category_stat, checked))
+            td_actions.appendChild(button)
+            if action_text == "all":
+                td_actions.appendChild(document.createTextNode(" "))
+
         td_checkboxes = document.createElement("td")
         tr.appendChild(td_checkboxes)
 
