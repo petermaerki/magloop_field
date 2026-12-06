@@ -6,6 +6,7 @@ from __future__ import annotations
 import contextlib
 import dataclasses
 import io
+import itertools
 import math
 import shutil
 from pathlib import Path
@@ -178,10 +179,10 @@ def model_s11(
 def estimate_b_tau_s(
     freqs_hz: np.ndarray, gamma: np.ndarray, f_swr_hz: float
 ) -> tuple[float, np.ndarray, np.ndarray, np.ndarray]:
-    """Estimate one-way cable delay via SWR-weighted linear fit of group delay.
+    """Estimate one-way cable delay via a weighted linear fit of group delay.
 
     Thins data to one point per 100 kHz, or less for a narrow window, then
-    fits a line through the group delay weighted by SWR.
+    weights by the clipped reflection magnitude, from 0.01 to 1.
     b_tau_s = fit value at centre frequency / 2.
     Returns (b_tau_s, thinned_freqs_hz, tau_group_s, tau_fit_s).
     """
@@ -202,15 +203,13 @@ def estimate_b_tau_s(
     phase = np.unwrap(np.angle(g))
     omega = 2 * np.pi * f
     tau_group = -np.gradient(phase, omega)
-    # Weight by SWR: high SWR = far from resonance = reliable cable-delay point
-    mag = np.clip(np.abs(g), 0.0, 1.0 - 1e-12)
-    swr_w = (1.0 + mag) / (1.0 - mag)
+    weights = 0.01 + 0.99 * np.clip(np.abs(g), 0.0, 1.0)
     # Fit only points within 90 % of the median group delay (excludes resonance spike)
     tau_ref = np.median(tau_group)
     fit_mask = np.abs(tau_group - tau_ref) <= 0.9 * np.abs(tau_ref)
     if fit_mask.sum() < 2:
         fit_mask = np.ones(len(tau_group), dtype=bool)
-    poly = np.polyfit(f[fit_mask], tau_group[fit_mask], 1, w=swr_w[fit_mask])
+    poly = np.polyfit(f[fit_mask], tau_group[fit_mask], 1, w=weights[fit_mask])
     tau_fit = np.polyval(poly, f)
     b_tau_s = float(np.polyval(poly, f_swr_hz) / 2)
     return b_tau_s, f, tau_group, tau_fit
@@ -224,6 +223,7 @@ def fit_antenna_model(
     z0: float = 50.0,
     *,
     frequency_scale_hz: float,
+    initial_model: AntennaModelFit | None = None,
 ) -> AntennaModelFit | None:
     """Fit the model with frequency-weighted least squares.
 
@@ -276,42 +276,53 @@ def fit_antenna_model(
             ((10e-9, 50e-9, 200e-9), Lp_min_H, Lp_max_H),
             ((-10e-9, -50e-9, -200e-9), -Lp_max_H, -Lp_min_H),
         ):
-            for R0 in (0.05, 0.2, 1.0):
-                for Q0 in (50, 150, 500, 1500):
-                    for Lp0 in Lp0_values:
-                        res = least_squares(
-                            residual,
-                            x0=[
-                                np.log(R0),
-                                np.log(Q0),
-                                Lp0,
-                                0.2,  # alpha dB one-way
-                                b_tau_s_hint * 1e9 + tau_offset_ns,
-                            ],
-                            bounds=(
-                                [
-                                    np.log(R_res_min_ohm),
-                                    np.log(Q_min),
-                                    lp_lo,
-                                    alpha_min_db,
-                                    b_tau_s_hint * 1e9 - 122.0,
-                                ],
-                                [
-                                    np.log(R_res_max_ohm),
-                                    np.log(Q_max),
-                                    lp_hi,
-                                    alpha_max_db,
-                                    b_tau_s_hint * 1e9 + 12.0,
-                                ],
-                            ),
-                            ftol=1e-13,
-                            xtol=1e-13,
-                            gtol=1e-13,
-                            max_nfev=5000,
-                        )
+            lower = [
+                np.log(R_res_min_ohm),
+                np.log(Q_min),
+                lp_lo,
+                alpha_min_db,
+                b_tau_s_hint * 1e9 - 122.0,
+            ]
+            upper = [
+                np.log(R_res_max_ohm),
+                np.log(Q_max),
+                lp_hi,
+                alpha_max_db,
+                b_tau_s_hint * 1e9 + 12.0,
+            ]
+            starts = [
+                [np.log(R0), np.log(Q0), Lp0, 0.2, b_tau_s_hint * 1e9 + tau_offset_ns]
+                for R0, Q0, Lp0 in itertools.product(
+                    (0.05, 0.2, 1.0), (50, 150, 500, 1500), Lp0_values
+                )
+            ]
+            if initial_model is not None and lp_lo <= initial_model.L_P_H <= lp_hi:
+                starts.append(
+                    np.clip(
+                        [
+                            np.log(initial_model.R_res_ohm),
+                            np.log(initial_model.Q),
+                            initial_model.L_P_H,
+                            initial_model.alpha_db,
+                            initial_model.tau_s * 1e9,
+                        ],
+                        lower,
+                        upper,
+                    )
+                )
+            for x0 in starts:
+                res = least_squares(
+                    residual,
+                    x0=x0,
+                    bounds=(lower, upper),
+                    ftol=1e-13,
+                    xtol=1e-13,
+                    gtol=1e-13,
+                    max_nfev=5000,
+                )
 
-                        if res.success and (best is None or res.cost < best.cost):
-                            best = res
+                if res.success and (best is None or res.cost < best.cost):
+                    best = res
 
     if best is None or not best.success:
         return None
@@ -406,6 +417,7 @@ def _fit_in_window(
     f_res: float,
     half_width_hz: float,
     stage: str,
+    initial_model: AntennaModelFit | None = None,
 ) -> WindowFit:
     window = np.abs(freqs - f_res) <= half_width_hz
     f, g = decimation_datapoints(freqs[window], gamma[window])
@@ -430,6 +442,7 @@ def _fit_in_window(
         f_res,
         b_tau_s_hint=b_tau_s,
         frequency_scale_hz=0.1 * half_width_hz,
+        initial_model=initial_model,
     )
     if model is None or not math.isfinite(model.Bint_Hz) or model.Bint_Hz <= 0:
         raise ValueError(f"{stage}: antenna model fit failed or returned invalid Bint")
@@ -555,11 +568,11 @@ def fit_s1p_windows(
         raw_freqs, raw_gamma, f_hz_min, 0.2 * f_hz_min, f"{filename}: prefit"
     )
     # Endfit: use the estimated Bint to select a useful range from the raw data.
-    half_width = 200.0 * prefit.model.Bint_Hz
+    half_width = 20.0 * prefit.model.Bint_Hz
     if f_hz_min - half_width < raw_freqs[0] or f_hz_min + half_width > raw_freqs[-1]:
         print(f"  {filename}: endfit window extends beyond the measurement range")
     return _fit_in_window(
-        raw_freqs, raw_gamma, f_hz_min, half_width, f"{filename}: endfit"
+        raw_freqs, raw_gamma, f_hz_min, half_width, f"{filename}: endfit", prefit.model
     )
 
 
