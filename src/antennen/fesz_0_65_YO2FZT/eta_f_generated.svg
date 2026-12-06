@@ -56,32 +56,32 @@
   <text x="745.0" y="282" text-anchor="middle" font-size="15" font-family="Arial,sans-serif" fill="#222" transform="rotate(-90 745.0 282)">MHz</text>
   <text transform="rotate(-90 25 135.0)" x="25" y="135.0" text-anchor="middle" font-size="15" font-family="Arial,sans-serif" fill="#222">η (Efficiency)</text>
   <g class="svg_series_0">
-  <polyline points="530.60,135.82 557.70,117.80 587.68,106.15 609.14,95.37" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
-  <polyline points="530.60,135.82 557.70,117.80 587.68,106.15 609.14,95.37" fill="none" stroke="#db6d01" stroke-width="1.8" clip-path="url(#plotarea)"/>
-  <circle cx="530.60" cy="135.82" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="557.70" cy="117.80" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="587.68" cy="106.15" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="609.14" cy="95.37" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="530.60,137.73 557.70,118.41 587.68,106.40 609.14,95.45" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
+  <polyline points="530.60,137.73 557.70,118.41 587.68,106.40 609.14,95.45" fill="none" stroke="#db6d01" stroke-width="1.8" clip-path="url(#plotarea)"/>
+  <circle cx="530.60" cy="137.73" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="557.70" cy="118.41" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="587.68" cy="106.40" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="609.14" cy="95.45" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g id="highlight_overlay" pointer-events="none">
   <g class="hl_0" display="none">
-  <polyline points="530.60,135.82 557.70,117.80 587.68,106.15 609.14,95.37" fill="none" stroke="#db6d01" stroke-width="4" clip-path="url(#plotarea)"/>
-  <circle cx="530.60" cy="135.82" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="557.70" cy="117.80" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="587.68" cy="106.15" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="609.14" cy="95.37" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="530.60,137.73 557.70,118.41 587.68,106.40 609.14,95.45" fill="none" stroke="#db6d01" stroke-width="4" clip-path="url(#plotarea)"/>
+  <circle cx="530.60" cy="137.73" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="557.70" cy="118.41" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="587.68" cy="106.40" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="609.14" cy="95.45" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   </g>
   <g id="labels_overlay">
   <g class="eta_labels_0" display="none">
-  <rect x="519.6" y="117.8" width="22.0" height="12" fill="white"/>
-  <text x="530.60" y="127.82" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">9.9%</text>
-  <rect x="549.5" y="99.8" width="16.5" height="12" fill="white"/>
-  <text x="557.70" y="109.80" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">14%</text>
-  <rect x="579.4" y="88.1" width="16.5" height="12" fill="white"/>
-  <text x="587.68" y="98.15" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">17%</text>
-  <rect x="600.9" y="77.4" width="16.5" height="12" fill="white"/>
-  <text x="609.14" y="87.37" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">21%</text>
+  <rect x="519.6" y="119.7" width="22.0" height="12" fill="white"/>
+  <text x="530.60" y="129.73" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">9.5%</text>
+  <rect x="549.5" y="100.4" width="16.5" height="12" fill="white"/>
+  <text x="557.70" y="110.41" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">14%</text>
+  <rect x="579.4" y="88.4" width="16.5" height="12" fill="white"/>
+  <text x="587.68" y="98.40" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">17%</text>
+  <rect x="600.9" y="77.5" width="16.5" height="12" fill="white"/>
+  <text x="609.14" y="87.45" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">21%</text>
   </g>
   </g>
 </svg>

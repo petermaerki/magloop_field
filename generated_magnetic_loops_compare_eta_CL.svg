@@ -154,12 +154,12 @@
   <circle cx="332.34" cy="65.31" r="4" fill="white" stroke="#8e7900" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="svg_series_2">
-  <polyline points="145.84,117.43 171.79,96.86 206.46,96.31 240.32,71.75 266.76,103.04 298.53,69.40 332.09,84.73" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
-  <polyline points="145.84,117.43 171.79,96.86 206.46,96.31 240.32,71.75 266.76,103.04 298.53,69.40 332.09,84.73" fill="none" stroke="#ff7266" stroke-width="1.8" clip-path="url(#plotarea)"/>
-  <circle cx="145.84" cy="117.43" r="4" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="171.79" cy="96.86" r="4" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="206.46" cy="96.31" r="4" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="240.32" cy="71.75" r="4" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="145.84,118.02 171.79,97.09 206.46,96.34 240.32,71.82 266.76,103.04 298.53,69.40 332.09,84.73" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
+  <polyline points="145.84,118.02 171.79,97.09 206.46,96.34 240.32,71.82 266.76,103.04 298.53,69.40 332.09,84.73" fill="none" stroke="#ff7266" stroke-width="1.8" clip-path="url(#plotarea)"/>
+  <circle cx="145.84" cy="118.02" r="4" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="171.79" cy="97.09" r="4" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="206.46" cy="96.34" r="4" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="240.32" cy="71.82" r="4" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="266.76" cy="103.04" r="4" fill="white" stroke="#ff7266" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="298.53" cy="69.40" r="4" fill="white" stroke="#ff7266" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="332.09" cy="84.73" r="4" fill="white" stroke="#ff7266" stroke-width="1" clip-path="url(#plotarea)"/>
@@ -172,11 +172,11 @@
   <circle cx="330.06" cy="24.81" r="4" fill="white" stroke="#6db3ff" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="svg_series_4">
-  <polyline points="148.89,133.29 178.86,126.54 209.22,127.29 262.08,94.88 332.79,96.78" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
-  <polyline points="148.89,133.29 178.86,126.54 209.22,127.29 262.08,94.88 332.79,96.78" fill="none" stroke="#802690" stroke-width="1.8" clip-path="url(#plotarea)"/>
-  <circle cx="148.89" cy="133.29" r="4" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="148.89,133.25 178.86,126.54 209.22,127.26 262.08,94.88 332.79,96.78" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
+  <polyline points="148.89,133.25 178.86,126.54 209.22,127.26 262.08,94.88 332.79,96.78" fill="none" stroke="#802690" stroke-width="1.8" clip-path="url(#plotarea)"/>
+  <circle cx="148.89" cy="133.25" r="4" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="178.86" cy="126.54" r="4" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="209.22" cy="127.29" r="4" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="209.22" cy="127.26" r="4" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="262.08" cy="94.88" r="4" fill="white" stroke="#802690" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="332.79" cy="96.78" r="4" fill="white" stroke="#802690" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
@@ -245,26 +245,26 @@
   <circle cx="484.72" cy="66.42" r="4" fill="white" stroke="#fd03ca" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="svg_series_12">
-  <polyline points="192.27,110.33 209.82,103.12 232.58,98.46 251.39,94.15" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
-  <polyline points="192.27,110.33 209.82,103.12 232.58,98.46 251.39,94.15" fill="none" stroke="#db6d01" stroke-width="1.8" clip-path="url(#plotarea)"/>
-  <circle cx="192.27" cy="110.33" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="209.82" cy="103.12" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="232.58" cy="98.46" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="251.39" cy="94.15" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="192.27,111.09 209.82,103.36 232.58,98.56 251.39,94.18" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
+  <polyline points="192.27,111.09 209.82,103.36 232.58,98.56 251.39,94.18" fill="none" stroke="#db6d01" stroke-width="1.8" clip-path="url(#plotarea)"/>
+  <circle cx="192.27" cy="111.09" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="209.82" cy="103.36" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="232.58" cy="98.56" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="251.39" cy="94.18" r="4" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="svg_series_13">
-  <polyline points="206.99,114.36 241.86,96.56 267.24,91.24 300.80,88.99 328.27,83.88" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
-  <polyline points="206.99,114.36 241.86,96.56 267.24,91.24 300.80,88.99 328.27,83.88" fill="none" stroke="#ff7ed1" stroke-width="1.8" clip-path="url(#plotarea)"/>
-  <circle cx="206.99" cy="114.36" r="4" fill="#ff7ed1" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="241.86" cy="96.56" r="4" fill="#ff7ed1" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="267.24" cy="91.24" r="4" fill="white" stroke="#ff7ed1" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="206.99,114.96 241.86,96.61 267.24,91.25 300.80,88.99 328.27,83.88" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
+  <polyline points="206.99,114.96 241.86,96.61 267.24,91.25 300.80,88.99 328.27,83.88" fill="none" stroke="#ff7ed1" stroke-width="1.8" clip-path="url(#plotarea)"/>
+  <circle cx="206.99" cy="114.96" r="4" fill="#ff7ed1" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="241.86" cy="96.61" r="4" fill="#ff7ed1" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="267.24" cy="91.25" r="4" fill="white" stroke="#ff7ed1" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="300.80" cy="88.99" r="4" fill="white" stroke="#ff7ed1" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="328.27" cy="83.88" r="4" fill="white" stroke="#ff7ed1" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="svg_series_14">
-  <polyline points="178.57,118.02 225.45,96.77 271.76,88.02" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
-  <polyline points="178.57,118.02 225.45,96.77 271.76,88.02" fill="none" stroke="#03c600" stroke-width="1.8" clip-path="url(#plotarea)"/>
-  <circle cx="178.57" cy="118.02" r="4" fill="#03c600" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="178.57,118.24 225.45,96.77 271.76,88.02" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
+  <polyline points="178.57,118.24 225.45,96.77 271.76,88.02" fill="none" stroke="#03c600" stroke-width="1.8" clip-path="url(#plotarea)"/>
+  <circle cx="178.57" cy="118.24" r="4" fill="#03c600" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="225.45" cy="96.77" r="4" fill="#03c600" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="271.76" cy="88.02" r="4" fill="white" stroke="#03c600" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
@@ -275,11 +275,11 @@
   <circle cx="231.04" cy="135.64" r="4" fill="#95b577" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="svg_series_16">
-  <polyline points="101.88,199.67 117.78,155.88 134.15,139.94 149.91,128.62 177.98,110.65 214.15,108.91 251.04,108.60 278.35,88.36 313.64,81.27 342.52,76.53" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
-  <polyline points="101.88,199.67 117.78,155.88 134.15,139.94 149.91,128.62 177.98,110.65 214.15,108.91 251.04,108.60 278.35,88.36 313.64,81.27 342.52,76.53" fill="none" stroke="#ffa52f" stroke-width="1.8" clip-path="url(#plotarea)"/>
-  <circle cx="101.88" cy="199.67" r="4" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="101.88,199.70 117.78,155.88 134.15,139.95 149.91,128.62 177.98,110.65 214.15,108.91 251.04,108.60 278.35,88.36 313.64,81.27 342.52,76.53" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
+  <polyline points="101.88,199.70 117.78,155.88 134.15,139.95 149.91,128.62 177.98,110.65 214.15,108.91 251.04,108.60 278.35,88.36 313.64,81.27 342.52,76.53" fill="none" stroke="#ffa52f" stroke-width="1.8" clip-path="url(#plotarea)"/>
+  <circle cx="101.88" cy="199.70" r="4" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="117.78" cy="155.88" r="4" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="134.15" cy="139.94" r="4" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="134.15" cy="139.95" r="4" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="149.91" cy="128.62" r="4" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="177.98" cy="110.65" r="4" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="214.15" cy="108.91" r="4" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
@@ -427,11 +427,11 @@
   <circle cx="332.34" cy="65.31" r="6" fill="white" stroke="#8e7900" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="hl_2" display="none">
-  <polyline points="145.84,117.43 171.79,96.86 206.46,96.31 240.32,71.75 266.76,103.04 298.53,69.40 332.09,84.73" fill="none" stroke="#ff7266" stroke-width="4" clip-path="url(#plotarea)"/>
-  <circle cx="145.84" cy="117.43" r="6" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="171.79" cy="96.86" r="6" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="206.46" cy="96.31" r="6" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="240.32" cy="71.75" r="6" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="145.84,118.02 171.79,97.09 206.46,96.34 240.32,71.82 266.76,103.04 298.53,69.40 332.09,84.73" fill="none" stroke="#ff7266" stroke-width="4" clip-path="url(#plotarea)"/>
+  <circle cx="145.84" cy="118.02" r="6" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="171.79" cy="97.09" r="6" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="206.46" cy="96.34" r="6" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="240.32" cy="71.82" r="6" fill="#ff7266" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="266.76" cy="103.04" r="6" fill="white" stroke="#ff7266" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="298.53" cy="69.40" r="6" fill="white" stroke="#ff7266" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="332.09" cy="84.73" r="6" fill="white" stroke="#ff7266" stroke-width="1" clip-path="url(#plotarea)"/>
@@ -443,10 +443,10 @@
   <circle cx="330.06" cy="24.81" r="6" fill="white" stroke="#6db3ff" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="hl_4" display="none">
-  <polyline points="148.89,133.29 178.86,126.54 209.22,127.29 262.08,94.88 332.79,96.78" fill="none" stroke="#802690" stroke-width="4" clip-path="url(#plotarea)"/>
-  <circle cx="148.89" cy="133.29" r="6" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="148.89,133.25 178.86,126.54 209.22,127.26 262.08,94.88 332.79,96.78" fill="none" stroke="#802690" stroke-width="4" clip-path="url(#plotarea)"/>
+  <circle cx="148.89" cy="133.25" r="6" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="178.86" cy="126.54" r="6" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="209.22" cy="127.29" r="6" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="209.22" cy="127.26" r="6" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="262.08" cy="94.88" r="6" fill="white" stroke="#802690" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="332.79" cy="96.78" r="6" fill="white" stroke="#802690" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
@@ -508,23 +508,23 @@
   <circle cx="484.72" cy="66.42" r="6" fill="white" stroke="#fd03ca" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="hl_12" display="none">
-  <polyline points="192.27,110.33 209.82,103.12 232.58,98.46 251.39,94.15" fill="none" stroke="#db6d01" stroke-width="4" clip-path="url(#plotarea)"/>
-  <circle cx="192.27" cy="110.33" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="209.82" cy="103.12" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="232.58" cy="98.46" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="251.39" cy="94.15" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="192.27,111.09 209.82,103.36 232.58,98.56 251.39,94.18" fill="none" stroke="#db6d01" stroke-width="4" clip-path="url(#plotarea)"/>
+  <circle cx="192.27" cy="111.09" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="209.82" cy="103.36" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="232.58" cy="98.56" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="251.39" cy="94.18" r="6" fill="#db6d01" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="hl_13" display="none">
-  <polyline points="206.99,114.36 241.86,96.56 267.24,91.24 300.80,88.99 328.27,83.88" fill="none" stroke="#ff7ed1" stroke-width="4" clip-path="url(#plotarea)"/>
-  <circle cx="206.99" cy="114.36" r="6" fill="#ff7ed1" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="241.86" cy="96.56" r="6" fill="#ff7ed1" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="267.24" cy="91.24" r="6" fill="white" stroke="#ff7ed1" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="206.99,114.96 241.86,96.61 267.24,91.25 300.80,88.99 328.27,83.88" fill="none" stroke="#ff7ed1" stroke-width="4" clip-path="url(#plotarea)"/>
+  <circle cx="206.99" cy="114.96" r="6" fill="#ff7ed1" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="241.86" cy="96.61" r="6" fill="#ff7ed1" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="267.24" cy="91.25" r="6" fill="white" stroke="#ff7ed1" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="300.80" cy="88.99" r="6" fill="white" stroke="#ff7ed1" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="328.27" cy="83.88" r="6" fill="white" stroke="#ff7ed1" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="hl_14" display="none">
-  <polyline points="178.57,118.02 225.45,96.77 271.76,88.02" fill="none" stroke="#03c600" stroke-width="4" clip-path="url(#plotarea)"/>
-  <circle cx="178.57" cy="118.02" r="6" fill="#03c600" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="178.57,118.24 225.45,96.77 271.76,88.02" fill="none" stroke="#03c600" stroke-width="4" clip-path="url(#plotarea)"/>
+  <circle cx="178.57" cy="118.24" r="6" fill="#03c600" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="225.45" cy="96.77" r="6" fill="#03c600" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="271.76" cy="88.02" r="6" fill="white" stroke="#03c600" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
@@ -534,10 +534,10 @@
   <circle cx="231.04" cy="135.64" r="6" fill="#95b577" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g class="hl_16" display="none">
-  <polyline points="101.88,199.67 117.78,155.88 134.15,139.94 149.91,128.62 177.98,110.65 214.15,108.91 251.04,108.60 278.35,88.36 313.64,81.27 342.52,76.53" fill="none" stroke="#ffa52f" stroke-width="4" clip-path="url(#plotarea)"/>
-  <circle cx="101.88" cy="199.67" r="6" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="101.88,199.70 117.78,155.88 134.15,139.95 149.91,128.62 177.98,110.65 214.15,108.91 251.04,108.60 278.35,88.36 313.64,81.27 342.52,76.53" fill="none" stroke="#ffa52f" stroke-width="4" clip-path="url(#plotarea)"/>
+  <circle cx="101.88" cy="199.70" r="6" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="117.78" cy="155.88" r="6" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="134.15" cy="139.94" r="6" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="134.15" cy="139.95" r="6" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="149.91" cy="128.62" r="6" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="177.98" cy="110.65" r="6" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
   <circle cx="214.15" cy="108.91" r="6" fill="#ffa52f" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
@@ -586,14 +586,14 @@
   <text x="332.34" y="57.31" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">78%</text>
   </g>
   <g class="eta_labels_2" display="none">
-  <rect x="134.8" y="99.4" width="22.0" height="12" fill="white"/>
-  <text x="145.84" y="109.43" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">7.1%</text>
-  <rect x="163.5" y="78.9" width="16.5" height="12" fill="white"/>
-  <text x="171.79" y="88.86" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">18%</text>
+  <rect x="134.8" y="100.0" width="22.0" height="12" fill="white"/>
+  <text x="145.84" y="110.02" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">6.9%</text>
+  <rect x="163.5" y="79.1" width="16.5" height="12" fill="white"/>
+  <text x="171.79" y="89.09" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">18%</text>
   <rect x="198.2" y="78.3" width="16.5" height="12" fill="white"/>
-  <text x="206.46" y="88.31" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">19%</text>
+  <text x="206.46" y="88.34" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">19%</text>
   <rect x="232.1" y="53.8" width="16.5" height="12" fill="white"/>
-  <text x="240.32" y="63.75" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">58%</text>
+  <text x="240.32" y="63.82" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">58%</text>
   <rect x="258.5" y="85.0" width="16.5" height="12" fill="white"/>
   <text x="266.76" y="95.04" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">14%</text>
   <rect x="290.3" y="51.4" width="16.5" height="12" fill="white"/>
@@ -611,11 +611,11 @@
   </g>
   <g class="eta_labels_4" display="none">
   <rect x="137.9" y="115.3" width="22.0" height="12" fill="white"/>
-  <text x="148.89" y="125.29" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">3.4%</text>
+  <text x="148.89" y="125.25" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">3.4%</text>
   <rect x="167.9" y="108.5" width="22.0" height="12" fill="white"/>
   <text x="178.86" y="118.54" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">4.7%</text>
   <rect x="198.2" y="109.3" width="22.0" height="12" fill="white"/>
-  <text x="209.22" y="119.29" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">4.5%</text>
+  <text x="209.22" y="119.26" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">4.5%</text>
   <rect x="253.8" y="76.9" width="16.5" height="12" fill="white"/>
   <text x="262.08" y="86.88" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">20%</text>
   <rect x="324.5" y="78.8" width="16.5" height="12" fill="white"/>
@@ -708,30 +708,30 @@
   <text x="484.72" y="58.42" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">74%</text>
   </g>
   <g class="eta_labels_12" display="none">
-  <rect x="181.3" y="92.3" width="22.0" height="12" fill="white"/>
-  <text x="192.27" y="102.33" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">9.9%</text>
-  <rect x="201.6" y="71.1" width="16.5" height="12" fill="white"/>
-  <text x="209.82" y="81.12" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">14%</text>
-  <rect x="224.3" y="80.5" width="16.5" height="12" fill="white"/>
-  <text x="232.58" y="90.46" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">17%</text>
-  <rect x="243.1" y="76.1" width="16.5" height="12" fill="white"/>
-  <text x="251.39" y="86.15" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">21%</text>
+  <rect x="181.3" y="93.1" width="22.0" height="12" fill="white"/>
+  <text x="192.27" y="103.09" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">9.5%</text>
+  <rect x="201.6" y="71.4" width="16.5" height="12" fill="white"/>
+  <text x="209.82" y="81.36" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">14%</text>
+  <rect x="224.3" y="80.6" width="16.5" height="12" fill="white"/>
+  <text x="232.58" y="90.56" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">17%</text>
+  <rect x="243.1" y="76.2" width="16.5" height="12" fill="white"/>
+  <text x="251.39" y="86.18" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">21%</text>
   </g>
   <g class="eta_labels_13" display="none">
-  <rect x="196.0" y="96.4" width="22.0" height="12" fill="white"/>
-  <text x="206.99" y="106.36" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">8.2%</text>
+  <rect x="201.5" y="97.0" width="11.0" height="12" fill="white"/>
+  <text x="206.99" y="106.96" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">8%</text>
   <rect x="233.6" y="78.6" width="16.5" height="12" fill="white"/>
-  <text x="241.86" y="88.56" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">19%</text>
+  <text x="241.86" y="88.61" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">19%</text>
   <rect x="259.0" y="73.2" width="16.5" height="12" fill="white"/>
-  <text x="267.24" y="83.24" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">24%</text>
+  <text x="267.24" y="83.25" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">24%</text>
   <rect x="292.6" y="71.0" width="16.5" height="12" fill="white"/>
   <text x="300.80" y="80.99" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">26%</text>
   <rect x="320.0" y="65.9" width="16.5" height="12" fill="white"/>
   <text x="328.27" y="75.88" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">33%</text>
   </g>
   <g class="eta_labels_14" display="none">
-  <rect x="167.6" y="100.0" width="22.0" height="12" fill="white"/>
-  <text x="178.57" y="110.02" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">6.9%</text>
+  <rect x="167.6" y="100.2" width="22.0" height="12" fill="white"/>
+  <text x="178.57" y="110.24" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">6.8%</text>
   <rect x="217.2" y="78.8" width="16.5" height="12" fill="white"/>
   <text x="225.45" y="88.77" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">18%</text>
   <rect x="263.5" y="70.0" width="16.5" height="12" fill="white"/>
@@ -745,11 +745,11 @@
   </g>
   <g class="eta_labels_16" display="none">
   <rect x="88.1" y="181.7" width="27.5" height="12" fill="white"/>
-  <text x="101.88" y="191.67" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">0.16%</text>
+  <text x="101.88" y="191.70" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">0.16%</text>
   <rect x="106.8" y="137.9" width="22.0" height="12" fill="white"/>
   <text x="117.78" y="147.88" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">1.2%</text>
   <rect x="123.2" y="121.9" width="22.0" height="12" fill="white"/>
-  <text x="134.15" y="131.94" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">2.5%</text>
+  <text x="134.15" y="131.95" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">2.5%</text>
   <rect x="138.9" y="96.6" width="22.0" height="12" fill="white"/>
   <text x="149.91" y="106.62" text-anchor="middle" font-size="10" font-family="Arial,sans-serif" fill="#222">4.2%</text>
   <rect x="167.0" y="92.7" width="22.0" height="12" fill="white"/>

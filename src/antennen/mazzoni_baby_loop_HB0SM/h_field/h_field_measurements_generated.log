@@ -7,7 +7,7 @@ attenuation_cables_connectors_total_dbm: 0.9928 dB
 tx_after_cable_w: 79.566 W
 --- debug_h_field_inputs ---
 closest_band_f_Hz: 14158855.0 (source: s1p model fit: 20260820_1747_baby_swr_1p2_330grad_14MHz.s1p)
-closest_band_bw262_Hz: 30210.820956 (source: s1p model fit: 20260820_1747_baby_swr_1p2_330grad_14MHz.s1p)
+closest_band_bw262_Hz: 30210.821279 (source: s1p model fit: 20260820_1747_baby_swr_1p2_330grad_14MHz.s1p)
 closest_band_swr_min: 1.304004 (source: s1p measurement: 20260820_1747_baby_swr_1p2_330grad_14MHz.s1p)
 antenna_D_m: 0.940000, antenna_d_m: 0.049400, n: 1, p_m: 0.000000
 point_xyz_m: (-9.050000, 0.299000, -0.321000), r_m: 9.060626, kr: 2.714003

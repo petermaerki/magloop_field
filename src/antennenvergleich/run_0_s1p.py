@@ -180,18 +180,19 @@ def estimate_b_tau_s(
 ) -> tuple[float, np.ndarray, np.ndarray, np.ndarray]:
     """Estimate one-way cable delay via SWR-weighted linear fit of group delay.
 
-    Thins data to one point per 100 kHz, then fits a line through the group
-    delay weighted by SWR (large SWR = far from resonance = more reliable).
+    Thins data to one point per 100 kHz, or less for a narrow window, then
+    fits a line through the group delay weighted by SWR.
     b_tau_s = fit value at centre frequency / 2.
     Returns (b_tau_s, thinned_freqs_hz, tau_group_s, tau_fit_s).
     """
     _nan = (float("nan"), np.empty(0), np.empty(0), np.empty(0))
     if len(freqs_hz) < 2:
         return _nan
-    # Keep one point per 100 kHz window; works for non-equidistant grids
+    # Preserve enough points when the entire window is narrower than 100 kHz.
+    spacing_hz = min(100e3, (freqs_hz[-1] - freqs_hz[0]) / 10)
     indices = [0]
     for i in range(1, len(freqs_hz)):
-        if freqs_hz[i] - freqs_hz[indices[-1]] >= 100e3:
+        if freqs_hz[i] - freqs_hz[indices[-1]] >= spacing_hz:
             indices.append(i)
     idx = np.array(indices)
     f = freqs_hz[idx]
@@ -221,10 +222,16 @@ def fit_antenna_model(
     f0_hz: float,
     b_tau_s_hint: float = 0.0,
     z0: float = 50.0,
+    *,
+    frequency_scale_hz: float,
 ) -> AntennaModelFit | None:
-    """Least-squares fit of the antenna model."""
-    _mag = np.clip(np.abs(gamma_meas), 0.0, 1.0 - 1e-12)
-    _w = (1.0 - _mag) / (1.0 + _mag)  # = 1/SWR: down-weights far-from-resonance points
+    """Fit the model with frequency-weighted least squares.
+
+    At frequency_scale_hz from f0, a point has half the squared-error weight.
+    """
+    if not math.isfinite(frequency_scale_hz) or frequency_scale_hz <= 0:
+        raise ValueError("frequency_scale_hz must be finite and positive")
+    weights = 1.0 / np.hypot(1.0, (freqs_hz - f0_hz) / frequency_scale_hz)
 
     def residual(p):
         logR, logQ, Lp, alpha, tau_ns = p
@@ -248,8 +255,8 @@ def fit_antenna_model(
 
         return np.concatenate(
             (
-                _w * (g.real - gamma_meas.real),
-                _w * (g.imag - gamma_meas.imag),
+                weights * (g.real - gamma_meas.real),
+                weights * (g.imag - gamma_meas.imag),
             )
         )
 
@@ -260,46 +267,51 @@ def fit_antenna_model(
     # with the original log-parameterised starting grid; capacitive coupling
     # (L_P < 0, e.g. a small series capacitor at the feed) is tried with
     # mirrored negative starting values.  The global minimum wins.
-    for Lp0_values, lp_lo, lp_hi in (
-        ((10e-9, 50e-9, 200e-9), Lp_min_H, Lp_max_H),    # inductive: L_P > 0
-        ((-10e-9, -50e-9, -200e-9), -Lp_max_H, -Lp_min_H),  # capacitive: L_P < 0
-    ):
-        for R0 in (0.05, 0.2, 1.0):
-            for Q0 in (50, 150, 500, 1500):
-                for Lp0 in Lp0_values:
-                    res = least_squares(
-                        residual,
-                        x0=[
-                            np.log(R0),
-                            np.log(Q0),
-                            Lp0,
-                            0.2,  # alpha dB one-way
-                            b_tau_s_hint * 1e9,  # tau ns
-                        ],
-                        bounds=(
-                            [
-                                np.log(R_res_min_ohm),
-                                np.log(Q_min),
-                                lp_lo,
-                                alpha_min_db,
-                                b_tau_s_hint * 1e9 - 122.0,
+    for tau_offset_ns in (0.0, -12.0):
+        if tau_offset_ns and best is not None and np.exp(best.x[1]) < 0.999 * Q_max:
+            break
+        if tau_offset_ns:
+            print(f"  {f0_hz / 1e6:.3f} MHz: retrying fit with a different delay start")
+        for Lp0_values, lp_lo, lp_hi in (
+            ((10e-9, 50e-9, 200e-9), Lp_min_H, Lp_max_H),
+            ((-10e-9, -50e-9, -200e-9), -Lp_max_H, -Lp_min_H),
+        ):
+            for R0 in (0.05, 0.2, 1.0):
+                for Q0 in (50, 150, 500, 1500):
+                    for Lp0 in Lp0_values:
+                        res = least_squares(
+                            residual,
+                            x0=[
+                                np.log(R0),
+                                np.log(Q0),
+                                Lp0,
+                                0.2,  # alpha dB one-way
+                                b_tau_s_hint * 1e9 + tau_offset_ns,
                             ],
-                            [
-                                np.log(R_res_max_ohm),
-                                np.log(Q_max),
-                                lp_hi,
-                                alpha_max_db,
-                                b_tau_s_hint * 1e9 + 12.0,
-                            ],
-                        ),
-                        ftol=1e-13,
-                        xtol=1e-13,
-                        gtol=1e-13,
-                        max_nfev=5000,
-                    )
+                            bounds=(
+                                [
+                                    np.log(R_res_min_ohm),
+                                    np.log(Q_min),
+                                    lp_lo,
+                                    alpha_min_db,
+                                    b_tau_s_hint * 1e9 - 122.0,
+                                ],
+                                [
+                                    np.log(R_res_max_ohm),
+                                    np.log(Q_max),
+                                    lp_hi,
+                                    alpha_max_db,
+                                    b_tau_s_hint * 1e9 + 12.0,
+                                ],
+                            ),
+                            ftol=1e-13,
+                            xtol=1e-13,
+                            gtol=1e-13,
+                            max_nfev=5000,
+                        )
 
-                    if best is None or res.cost < best.cost:
-                        best = res
+                        if res.success and (best is None or res.cost < best.cost):
+                            best = res
 
     if best is None or not best.success:
         return None
@@ -364,15 +376,68 @@ def decimation_datapoints(
     spacing_fraction = 0.01  # min spacing = this fraction of |f - f_res|
     if len(freqs_hz) < 2:
         return freqs_hz, gamma
-    f_res = freqs_hz[int(np.argmin(np.abs(gamma)))]
+    resonance_idx = int(np.argmin(np.abs(gamma)))
+    f_res = freqs_hz[resonance_idx]
     # floor 100 Hz avoids zero spacing at f_res itself
     indices = [0]
     for i in range(1, len(freqs_hz)):
         min_spacing = max(100.0, spacing_fraction * abs(freqs_hz[i] - f_res))
-        if freqs_hz[i] - freqs_hz[indices[-1]] >= min_spacing:
+        if i == resonance_idx or freqs_hz[i] - freqs_hz[indices[-1]] >= min_spacing:
             indices.append(i)
     idx = np.array(indices)
     return freqs_hz[idx], gamma[idx]
+
+
+@dataclasses.dataclass(frozen=True)
+class WindowFit:
+    freqs: np.ndarray
+    gamma: np.ndarray
+    mask: np.ndarray
+    b_tau_s: float
+    b_tau_freqs_hz: np.ndarray
+    b_tau_group_s: np.ndarray
+    b_tau_fit_s: np.ndarray
+    model: AntennaModelFit
+
+
+def _fit_in_window(
+    freqs: np.ndarray,
+    gamma: np.ndarray,
+    f_res: float,
+    half_width_hz: float,
+    stage: str,
+) -> WindowFit:
+    window = np.abs(freqs - f_res) <= half_width_hz
+    f, g = decimation_datapoints(freqs[window], gamma[window])
+    mag = np.clip(np.abs(g), 0.0, 1.0 - 1e-12)
+    swr = (1.0 + mag) / (1.0 - mag)
+    mask = (
+        swr < filter_points_swr_limit_swr
+        if filter_points_swr_limit_on
+        else np.ones(len(swr), dtype=bool)
+    )
+    if mask.sum() < 3:
+        raise ValueError(f"{stage}: fewer than three points available for the fit")
+
+    b_tau_s, b_tau_freqs_hz, b_tau_group_s, b_tau_fit_s = estimate_b_tau_s(
+        f, g, f_res
+    )
+    if not math.isfinite(b_tau_s):
+        raise ValueError(f"{stage}: not enough frequency span to estimate group delay")
+    model = fit_antenna_model(
+        f[mask],
+        g[mask],
+        f_res,
+        b_tau_s_hint=b_tau_s,
+        frequency_scale_hz=0.1 * half_width_hz,
+    )
+    if model is None or not math.isfinite(model.Bint_Hz) or model.Bint_Hz <= 0:
+        raise ValueError(f"{stage}: antenna model fit failed or returned invalid Bint")
+    if model.Q >= 0.999 * Q_max:
+        raise ValueError(f"{stage}: fitted Q reached the upper bound; Bint is unreliable")
+    return WindowFit(
+        f, g, mask, b_tau_s, b_tau_freqs_hz, b_tau_group_s, b_tau_fit_s, model
+    )
 
 
 def _run_3point_fit(
@@ -477,58 +542,68 @@ def _calc_impedances_around_resonance(
     )
 
 
+def fit_s1p_windows(
+    raw_freqs: np.ndarray, raw_gamma: np.ndarray, filename: str
+) -> WindowFit:
+    """Fit the resonance in two windows, using the original data for each."""
+    if len(raw_freqs) < 3:
+        raise ValueError(f"{filename}: fewer than three measurement points")
+    raw_idx = int(np.argmin(np.abs(raw_gamma)))
+    f_hz_min = float(raw_freqs[raw_idx])
+    # Prefit: estimate Bint from a broad window around resonance.
+    prefit = _fit_in_window(
+        raw_freqs, raw_gamma, f_hz_min, 0.2 * f_hz_min, f"{filename}: prefit"
+    )
+    # Endfit: use the estimated Bint to select a useful range from the raw data.
+    half_width = 200.0 * prefit.model.Bint_Hz
+    if f_hz_min - half_width < raw_freqs[0] or f_hz_min + half_width > raw_freqs[-1]:
+        print(f"  {filename}: endfit window extends beyond the measurement range")
+    return _fit_in_window(
+        raw_freqs, raw_gamma, f_hz_min, half_width, f"{filename}: endfit"
+    )
+
+
 def make_chart(s1p_path: Path, filename_svg: Path) -> S1pValues:
-    freqs, gamma = load_s1p(s1p_path)
-    freqs, gamma = decimation_datapoints(freqs, gamma)
+    raw_freqs, raw_gamma = load_s1p(s1p_path)
+    result = fit_s1p_windows(raw_freqs, raw_gamma, s1p_path.name)
+    freqs, gamma, mask = result.freqs, result.gamma, result.mask
+    b_tau_s = result.b_tau_s
+    b_tau_freqs_hz, b_tau_group_s, b_tau_fit_s = (
+        result.b_tau_freqs_hz,
+        result.b_tau_group_s,
+        result.b_tau_fit_s,
+    )
+    model = result.model
+    f_hz_min = model.f0_Hz
 
     fig, ax = plt.subplots(figsize=FIGURE_SIZE_INCHES)
     fig.patch.set_facecolor(BACKGROUND_COLOR)
     _mag = np.clip(np.abs(gamma), 0.0, 1.0 - 1e-12)  # guard against |S11|>=1 noise
     swr = (1.0 + _mag) / (1.0 - _mag)
-    mask = (
-        (swr < filter_points_swr_limit_swr)
-        if filter_points_swr_limit_on
-        else np.ones(len(swr), dtype=bool)
-    )
-
     idx = int(np.argmin(swr))
     swr_min = float(swr[idx])
-    f_hz_min = float(freqs[idx])
     z_min = 50.0 * (1 + gamma[idx]) / (1 - gamma[idx])
 
-    b_tau_s, b_tau_freqs_hz, b_tau_group_s, b_tau_fit_s = estimate_b_tau_s(
-        freqs, gamma, f_hz_min
+    g_model = model_s11(
+        freqs,
+        model.R_res_ohm,
+        model.f0_Hz,
+        model.Q,
+        model.L_P_H,
+        model.alpha_db,
+        model.tau_s,
     )
-    _tau_hint = 0.0 if math.isnan(b_tau_s) else b_tau_s
-
-    model = (
-        fit_antenna_model(freqs[mask], gamma[mask], f_hz_min, b_tau_s_hint=_tau_hint)
-        if mask.sum() >= 3
-        else None
-    )
-    g_model = None
-    if model:
-        g_model = model_s11(
-            freqs,
-            model.R_res_ohm,
-            model.f0_Hz,
-            model.Q,
-            model.L_P_H,
-            model.alpha_db,
-            model.tau_s,
-        )
 
     draw_smith_chart(ax)
 
     # Modell zuerst (im Hintergrund)
-    if g_model is not None:
-        ax.plot(
-            g_model.real,
-            g_model.imag,
-            color=MODEL_COLOR,
-            linewidth=8,
-            zorder=1,
-        )
+    ax.plot(
+        g_model.real,
+        g_model.imag,
+        color=MODEL_COLOR,
+        linewidth=8,
+        zorder=1,
+    )
 
     # Messpunkte ausserhalb des SWR-Limits
     ax.scatter(
@@ -570,12 +645,9 @@ def make_chart(s1p_path: Path, filename_svg: Path) -> S1pValues:
 
     swr_min_vna = swr_min
     r_vna = (swr_min_vna - 1.0) / (swr_min_vna + 1.0)
-    eta_swr_ant = None
-    swr_min_ant = None
-    if model:
-        r_ant = r_vna * 10 ** (model.alpha_db / 10.0)
-        eta_swr_ant = 1.0 - r_ant**2
-        swr_min_ant = (1.0 + r_ant) / (1.0 - r_ant)
+    r_ant = r_vna * 10 ** (model.alpha_db / 10.0)
+    eta_swr_ant = 1.0 - r_ant**2
+    swr_min_ant = (1.0 + r_ant) / (1.0 - r_ant)
 
     # --- group delay diagram ---
     delay_path = filename_svg.with_name(
@@ -585,7 +657,7 @@ def make_chart(s1p_path: Path, filename_svg: Path) -> S1pValues:
     fig_d.patch.set_facecolor(BACKGROUND_COLOR)
     ax_d.set_facecolor(BACKGROUND_COLOR)
     # Remove 5 % outliers from scatter (top 5 % and bottom 5 %)
-    lo, hi = np.percentile(b_tau_group_s, [5, 95]) if len(b_tau_group_s) else (0, 0)
+    lo, hi = np.percentile(b_tau_group_s, [5, 95])
     plot_mask = (b_tau_group_s >= lo) & (b_tau_group_s <= hi)
     ax_d.scatter(
         b_tau_freqs_hz[plot_mask] / 1e6,
@@ -605,17 +677,16 @@ def make_chart(s1p_path: Path, filename_svg: Path) -> S1pValues:
         label=f"Linearfit  b_tau_s={b_tau_s * 1e9:.1f} ns",
     )
     # Resonance marker: exactly at f_hz_min on the fit line (y = b_tau_s * 2)
-    if not math.isnan(b_tau_s):
-        ax_d.scatter(
-            [f_hz_min / 1e6],
-            [b_tau_s * 2 * 1e9],
-            s=120,
-            color="#00ff44",
-            edgecolors="white",
-            linewidths=1,
-            zorder=5,
-            label=f"Resonanz {f_hz_min / 1e6:.3f} MHz",
-        )
+    ax_d.scatter(
+        [f_hz_min / 1e6],
+        [b_tau_s * 2 * 1e9],
+        s=120,
+        color="#00ff44",
+        edgecolors="white",
+        linewidths=1,
+        zorder=5,
+        label=f"Resonanz {f_hz_min / 1e6:.3f} MHz",
+    )
     ax_d.set_xlabel("Frequenz (MHz)")
     ax_d.set_ylabel("Gruppenlaufzeit (ns)")
     ax_d.set_title(s1p_path.stem)

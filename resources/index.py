@@ -571,9 +571,7 @@ def _analyze_s1p(filename: str, content: str) -> None:
     from antennenvergleich.run_0_s1p import (
         CURVE_COLOR,
         MODEL_COLOR,
-        decimation_datapoints,
-        estimate_b_tau_s,
-        fit_antenna_model,
+        fit_s1p_windows,
         model_s11,
     )
     from smith.smith_swr import (
@@ -599,70 +597,55 @@ def _analyze_s1p(filename: str, content: str) -> None:
         if el is not None:
             el.textContent = text
 
+    result_section = document.getElementById("s1p_result_section")
+    if result_section is not None:
+        result_section.setAttribute("hidden", "")
     _set_status(f"Analysing {filename}\u2026")
 
     try:
-        freqs, gamma = _parse_s1p_text(content)
-        n_raw = len(freqs)
-        freqs, gamma = decimation_datapoints(freqs, gamma)
-    except Exception as e:
+        raw_freqs, raw_gamma = _parse_s1p_text(content)
+    except (ValueError, IndexError) as e:
         _set_status(f"Parse error: {e}")
         return
 
-    if len(freqs) < 3:
-        _set_status("Error: fewer than 3 data points in file.")
+    n_raw = len(raw_freqs)
+    try:
+        result = fit_s1p_windows(raw_freqs, raw_gamma, filename)
+    except ValueError as e:
+        _set_status(f"Fit error: {e}")
         return
 
+    freqs, gamma, mask = result.freqs, result.gamma, result.mask
+    model = result.model
     _mag = numpy.clip(numpy.abs(gamma), 0.0, 1.0 - 1e-12)
     swr = (1.0 + _mag) / (1.0 - _mag)
     idx = int(numpy.argmin(swr))
     swr_min_vna = float(swr[idx])
-    f_hz_min = float(freqs[idx])
+    f_hz_min = model.f0_Hz
     z_min = 50.0 * (1.0 + gamma[idx]) / (1.0 - gamma[idx])
 
     r_vna = (swr_min_vna - 1.0) / (swr_min_vna + 1.0)
 
-    b_tau_s = float("nan")
-    try:
-        b_tau_s, _, _, _ = estimate_b_tau_s(freqs, gamma, f_hz_min)
-    except Exception:
-        pass
-    _tau_hint = 0.0 if math.isnan(b_tau_s) else b_tau_s
+    r_ant = r_vna * 10 ** (model.alpha_db / 10.0)
+    eta_swr_ant = 1.0 - r_ant**2
+    swr_min_ant = (1.0 + r_ant) / (1.0 - r_ant)
 
-    model = None
-    try:
-        model = fit_antenna_model(freqs, gamma, f_hz_min, b_tau_s_hint=_tau_hint)
-    except Exception:
-        pass
-
-    swr_min_ant = swr_min_vna  # fallback: no cable correction without model
-    eta_swr_ant = 1.0 - r_vna**2
-    if model is not None:
-        r_ant = r_vna * 10 ** (model.alpha_db / 10.0)
-        eta_swr_ant = 1.0 - r_ant**2
-        swr_min_ant = (1.0 + r_ant) / (1.0 - r_ant)
-
-    g_model = None
-    if model is not None:
-        try:
-            g_model = model_s11(
-                freqs,
-                model.R_res_ohm,
-                model.f0_Hz,
-                model.Q,
-                model.L_P_H,
-                model.alpha_db,
-                model.tau_s,
-            )
-        except Exception:
-            pass
+    g_model = model_s11(
+        freqs,
+        model.R_res_ohm,
+        model.f0_Hz,
+        model.Q,
+        model.L_P_H,
+        model.alpha_db,
+        model.tau_s,
+    )
 
     fig, ax = plt.subplots(figsize=FIGURE_SIZE_INCHES)
     fig.patch.set_facecolor(BACKGROUND_COLOR)
     draw_smith_chart(ax)
-    if g_model is not None:
-        ax.plot(g_model.real, g_model.imag, color=MODEL_COLOR, linewidth=8, zorder=1)
-    ax.scatter(gamma.real, gamma.imag, s=30, color=CURVE_COLOR, linewidths=0, zorder=3)
+    ax.plot(g_model.real, g_model.imag, color=MODEL_COLOR, linewidth=8, zorder=1)
+    ax.scatter(gamma.real[~mask], gamma.imag[~mask], s=8, color="grey", linewidths=0, zorder=2)
+    ax.scatter(gamma.real[mask], gamma.imag[mask], s=30, color=CURVE_COLOR, linewidths=0, zorder=3)
     smith_svg = _fig_to_svg_str(fig)
     plt.close(fig)
 
@@ -676,19 +659,10 @@ def _analyze_s1p(filename: str, content: str) -> None:
     _set_html("s1p_out_swr_min", f"{swr_min_ant:.3g}")
     _set_html("s1p_out_eta_swr", f"{100.0 * eta_swr_ant:.1f}")
 
-    if model is not None:
-        _set_html("s1p_out_f0_mhz", f"{model.f0_Hz / 1e6:.4f}")
-        _set_html("s1p_out_bint_khz", f"{model.Bint_Hz / 1e3:.2f}")
-        _set_html("s1p_out_alpha_db", f"{model.alpha_db:.2f}")
-        _set_html("s1p_out_tau_ns", f"{model.tau_s * 1e9:.1f}")
-    else:
-        for _id in (
-            "s1p_out_f0_mhz",
-            "s1p_out_bint_khz",
-            "s1p_out_alpha_db",
-            "s1p_out_tau_ns",
-        ):
-            _set_html(_id, "&#8212;")
+    _set_html("s1p_out_f0_mhz", f"{model.f0_Hz / 1e6:.4f}")
+    _set_html("s1p_out_bint_khz", f"{model.Bint_Hz / 1e3:.2f}")
+    _set_html("s1p_out_alpha_db", f"{model.alpha_db:.2f}")
+    _set_html("s1p_out_tau_ns", f"{model.tau_s * 1e9:.1f}")
 
     _set_html("s1p_smith_chart", smith_svg)
     _set_html("s1p_swr_chart", swr_svg)
@@ -700,8 +674,7 @@ def _analyze_s1p(filename: str, content: str) -> None:
         f"Z @ SWR min: {z_min.real:.2f}{z_min.imag:+.2f}j \u03a9",
         f"\u03b7 SWR ant:   {100.0 * eta_swr_ant:.1f} %",
     ]
-    if model is not None:
-        values_lines += [
+    values_lines += [
             "",
             "\u2500\u2500 Model fit \u2500\u2500",
             f"f0:          {model.f0_Hz / 1e6:.4f} MHz",
@@ -711,10 +684,9 @@ def _analyze_s1p(filename: str, content: str) -> None:
             f"\u03b1:           {model.alpha_db:.2f} dB",
             f"\u03c4:           {model.tau_s * 1e9:.1f} ns",
             f"residual:    {model.fit_residual:.2e}",
-        ]
+    ]
     _set_text("s1p_values_cell", "\n".join(values_lines))
 
-    result_section = document.getElementById("s1p_result_section")
     if result_section is not None:
         result_section.removeAttribute("hidden")
 

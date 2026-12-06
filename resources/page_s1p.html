@@ -1,4 +1,6 @@
 <p>On this page you can extract the resonance frequency and the bandwidth B<sub>int</sub> from a NanoVNA measurement.</p>
+<p>The fit uses a preliminary window of &plusmn;20% around resonance, followed by a window of &plusmn;200 times the estimated B<sub>int</sub>.</p>
+<p>For each fit, the squared-error weight decreases with frequency distance: it is half at 10% of the window's half-width. Group-delay estimation remains SWR-weighted.</p>
 
 <p>Measurement with a NanoVNA according to the Magnetic Loop Antenna Measurement Guide
      <a class="underline text-blue-700 hover:text-blue-900" href="http://positron.ch/rf/magnetic_loop_antenna_measurement_guide" target="_blank" rel="noopener noreferrer">http://positron.ch/rf/magnetic_loop_antenna_measurement_guide</a>.
