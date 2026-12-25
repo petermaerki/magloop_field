@@ -12,6 +12,7 @@ from antennenvergleich.datatypes import (
     AntennaPlusDirectory,
     BandData,
     VnaCalibration,
+    skip_on_overview,
 )
 from antennenvergleich.datatypes_s1p import S1pValues
 from antennenvergleich.vna_cable import VnaCableData
@@ -137,7 +138,7 @@ def _generate_inductance_section(
     )
 
 
-def _build_calculator_url_for_antenna_page(
+def build_calculator_url_for_antenna_page(
     antenna: Antenna,
     band_data: BandData,
     output_directory: pathlib.Path,
@@ -196,6 +197,7 @@ def write_antenna_html(entry: AntennaPlusDirectory) -> None:
         p
         for p in directory_s1p_results.glob(f"*{VALUES_SUFFIX}.py")
         if not _is_cap_measurement_name(p.stem)
+        and not skip_on_overview(entry.directory, p)
     )
 
     vna_cable_data: VnaCableData | None = None
@@ -409,7 +411,7 @@ def write_antenna_html(entry: AntennaPlusDirectory) -> None:
         band_data_rows=band_data_rows,
         band_order=band_order,
         antenna_data=antenna,
-        link_by_item=lambda item: _build_calculator_url_for_antenna_page(
+        link_by_item=lambda item: build_calculator_url_for_antenna_page(
             antenna=antenna,
             band_data=typing.cast(BandData, item["band_data"]),
             output_directory=entry.directory,

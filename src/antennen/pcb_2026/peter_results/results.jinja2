@@ -1,0 +1,65 @@
+<!-- Automatically generated file by run_results.py. Do not edit manually. -->
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title|e }}</title>
+    <link rel="stylesheet" href="{{ css_rel|e }}">
+</head>
+<body>
+
+{% macro efficiency_table(section) %}
+<table class="compact">
+    <tbody>
+        {% for label, unit, values in section.header_rows %}
+        <tr class="band-row">
+            <td>{{ label|e }}</td>
+            <td class="unit">{{ unit|e }}</td>
+            {% for value in values %}
+            <td class="val">{{ value|e }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+        {% for row in section.table.rows %}
+        <tr{% if row.css_class %} class="{{ row.css_class }}"{% endif %}>
+            <td title="{{ row.tooltip|e }}">{{ row.label_html }}</td>
+            <td class="unit">{{ row.unit_html }}</td>
+            {% for cell in row.cells %}
+            <td class="{{ cell.css_class }}"{% if cell.colspan > 1 %} colspan="{{ cell.colspan }}"{% endif %} title="{{ cell.tooltip|e }}">{% if cell.href %}<a href="{{ cell.href|e }}" class="calculator-link">{{ cell.value|e }}</a>{% else %}{{ cell.value|e }}{% endif %}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endmacro %}
+
+<h1>{{ title|e }}</h1>
+
+<h2>Strahlungswiderstand über 100 % reflektierendem Boden</h2>
+<p>
+    <a href="{{ rr_svg|e }}"><img class="eta-picture" src="{{ rr_svg|e }}" alt="{{ rr_svg|e }}"></a>
+</p>
+
+<p>
+Höhe (elevation_m): Zentrum der Loop über Boden.<br>
+Freiraum: <i>R</i><sub>R</sub> ohne Einfluss des Bodens.<br>
+Spiegel: <i>R</i><sub>R</sub> über ebenem, 100 % reflektierendem Boden, gerechnet mit radiation_resistance.py. Echter Boden reflektiert weniger.<br>
+<i>R</i><sub>Antenne</sub>: Verlustwiderstand der Antenne alleine, ohne Boden. Extrapolation von <i>R</i><sub>Loss</sub> Spiegel auf unendliche Höhe mit dem Fit <i>R</i><sub>Loss</sub> = <i>R</i><sub>Antenne</sub> + k / h³. Der Exponent 3 ist empirisch.
+</p>
+
+{% for section in sections %}
+{% if not loop.first and section.band != loop.previtem.band %}
+<hr>
+{% endif %}
+<h2>{{ section.title|e }}</h2>
+{% for svg in section.svgs %}
+<p>
+    <a href="{{ svg|e }}"><img class="eta-picture" src="{{ svg|e }}" alt="{{ svg|e }}"></a>
+</p>
+{% endfor %}
+{{ efficiency_table(section) }}
+{% endfor %}
+
+</body>
+</html>

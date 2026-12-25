@@ -1,12 +1,15 @@
 """Shared antenna data structures and discovery logic."""
 
 import enum
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from antennenvergleich.constants_s1p import (
     CAP_VALUES_TAGS,
     DIRECTORY_S1P_RESULTS,
+    MEASUREMENTS_SUBDIR,
+    MEASUREMENT_INFO_EXTENSION,
     SKIP_VALUES_FILENAME_SUFFIX,
     VALUES_SUFFIX,
 )
@@ -23,6 +26,36 @@ INDUCTIVITY_ACCEPTED = "This is considered a small deviation and is accepted."
 def _is_cap_values_file(path: Path) -> bool:
     stem_u = path.stem.upper()
     return any(tag in stem_u for tag in CAP_VALUES_TAGS)
+
+
+def skip_on_overview(antenna_dir: Path, values_path: Path) -> bool:
+    """
+    Return "skip_on_overview" from the .json file next to the .s1p file.
+
+    Without .json file, or if the key is missing: False.
+    """
+    rel_parent = values_path.relative_to(antenna_dir / DIRECTORY_S1P_RESULTS).parent
+    stem = values_path.stem.removesuffix(VALUES_SUFFIX)
+    info_path = (
+        antenna_dir
+        / MEASUREMENTS_SUBDIR
+        / rel_parent
+        / f"{stem}{MEASUREMENT_INFO_EXTENSION}"
+    )
+    if not info_path.is_file():
+        return False
+
+    try:
+        info = json.loads(info_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{info_path}: invalid json: {exc}") from exc
+    if not isinstance(info, dict):
+        raise ValueError(f"{info_path}: must contain a json object")
+
+    skip = info.get("skip_on_overview", False)
+    if not isinstance(skip, bool):
+        raise ValueError(f"{info_path}: skip_on_overview must be true or false")
+    return skip
 
 
 class VnaCalibration(enum.StrEnum):
@@ -67,10 +100,14 @@ class AntennaPlusDirectory:
     def enrich_s1p(self) -> None:
         """
         Append fitted S1P band data from this antenna's s1p_results files.
+
+        Measurements with "skip_on_overview": true are left out.
         """
         from antennenvergleich.datatypes_s1p import S1pValues
 
         for values_path in self._iter_values_files(self.directory):
+            if skip_on_overview(self.directory, values_path):
+                continue
             values = S1pValues.read_values_file(values_path)
             if values.model is None:
                 continue

@@ -44,7 +44,7 @@ def test_accuracy_markers_and_highlight(diagram, monkeypatch, antenna):
     ratios = {10e6: 0.1, 20e6: 0.1999, 30e6: 0.2, 40e6: 0.3}
     monkeypatch.setattr(
         renderer_diagram_svg,
-        "_make_calc",
+        "make_calc",
         lambda antenna, band: SimpleNamespace(eta=0.1, C_lambda=ratios[band.f_Hz.value]),
     )
 
@@ -79,7 +79,7 @@ def test_accuracy_markers_and_highlight(diagram, monkeypatch, antenna):
 def test_accuracy_legend_only_when_needed(diagram, ratio, expected, monkeypatch, antenna):
     monkeypatch.setattr(
         renderer_diagram_svg,
-        "_make_calc",
+        "make_calc",
         lambda antenna, band: SimpleNamespace(eta=0.1, C_lambda=ratio),
     )
     svg = ET.fromstring(diagram.render([antenna]))
@@ -122,7 +122,7 @@ def test_legend_uses_same_threshold_as_markers(monkeypatch, antenna):
     monkeypatch.setattr(renderer_diagram_svg, "C_LAMBDA_LIMIT_0p2", 0.25)
     monkeypatch.setattr(
         renderer_diagram_svg,
-        "_make_calc",
+        "make_calc",
         lambda antenna, band: SimpleNamespace(
             eta=0.1, C_lambda=0.2 if band.f_Hz.value < 30e6 else 0.3
         ),

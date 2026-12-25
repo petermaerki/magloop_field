@@ -4,7 +4,7 @@ from antennenvergleich.datatypes import Antenna, BandData
 from magloop_field.calculations import AntennaCalculator
 
 
-def _make_calc(antenna: Antenna, bd: BandData) -> AntennaCalculator:
+def make_calc(antenna: Antenna, bd: BandData) -> AntennaCalculator:
     return AntennaCalculator(
         D_m=antenna.D_m.value,
         d_m=antenna.d_m.value,

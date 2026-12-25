@@ -433,9 +433,7 @@ def _fit_in_window(
     if mask.sum() < 3:
         raise ValueError(f"{stage}: fewer than three points available for the fit")
 
-    b_tau_s, b_tau_freqs_hz, b_tau_group_s, b_tau_fit_s = estimate_b_tau_s(
-        f, g, f_res
-    )
+    b_tau_s, b_tau_freqs_hz, b_tau_group_s, b_tau_fit_s = estimate_b_tau_s(f, g, f_res)
     if not math.isfinite(b_tau_s):
         raise ValueError(f"{stage}: not enough frequency span to estimate group delay")
     model = fit_antenna_model(
@@ -449,7 +447,9 @@ def _fit_in_window(
     if model is None or not math.isfinite(model.Bint_Hz) or model.Bint_Hz <= 0:
         raise ValueError(f"{stage}: antenna model fit failed or returned invalid Bint")
     if model.Q >= 0.999 * Q_max:
-        raise ValueError(f"{stage}: fitted Q reached the upper bound; Bint is unreliable")
+        raise ValueError(
+            f"{stage}: fitted Q reached the upper bound; Bint is unreliable"
+        )
     return WindowFit(
         f, g, mask, b_tau_s, b_tau_freqs_hz, b_tau_group_s, b_tau_fit_s, model
     )

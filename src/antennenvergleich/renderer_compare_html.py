@@ -12,7 +12,7 @@ from antennenvergleich.datatypes import Antenna, BandData
 from . import constants, loop_directories, renderer_diagram_svg
 from .antenna_calculations import (
     AntennaCalculator,
-    _make_calc,
+    make_calc,
 )
 
 # ── Constants (same as calculations.py) ───────────────────────────────────────
@@ -531,7 +531,7 @@ class HtmlRenderer:
                     if band_data is None:
                         row += "<td class='val miss'></td>"
                         continue
-                    calc = _make_calc(entry.antenna, band_data)
+                    calc = make_calc(entry.antenna, band_data)
                     source_text = source_fmt(entry.antenna, band_data)
                     is_source_row = label.startswith("Source")
                     val = source_text if is_source_row else str(fmt(calc))

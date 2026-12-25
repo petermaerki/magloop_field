@@ -210,7 +210,7 @@ class EfficiencyTable:
     empty_message: str
 
 
-def _fmt_r(v: float) -> str:
+def fmt_r(v: float) -> str:
     av = abs(v)
     if av < 1e-5:
         return f"{v:.2e}"
@@ -223,7 +223,7 @@ def _fmt_r(v: float) -> str:
     return f"{v:.3f}"
 
 
-def _fmt_percent(v: float) -> str:
+def fmt_percent(v: float) -> str:
     av = abs(v)
     if av >= 100:
         return f"{v:.0f}"
@@ -337,19 +337,19 @@ def _format_value(calc: FieldAntennaCalculator | None, key: str) -> str:
     if key == "Q0":
         return f"{calc.Q0:.0f}"
     if key == "RT":
-        return _fmt_r(calc.RT_Ohm)
+        return fmt_r(calc.RT_Ohm)
     if key == "RR":
-        return _fmt_r(calc.RR_Ohm)
+        return fmt_r(calc.RR_Ohm)
     if key == "RLoss":
-        return _fmt_r(calc.RLoss_Ohm)
+        return fmt_r(calc.RLoss_Ohm)
     if key == "swr_min":
         return f"{calc.swr_min:.2f}"
     if key == "eta_swr":
-        return _fmt_percent(calc.eta_SWR_ant * 100)
+        return fmt_percent(calc.eta_SWR_ant * 100)
     if key == "Pload":
         return f"{calc.powerPload_W:.0f}"
     if key == "eta":
-        return _fmt_percent(calc.eta * 100)
+        return fmt_percent(calc.eta * 100)
     if key == "I":
         return f"{calc.I_main_loop_A:.2f}"
     if key == "U":
@@ -364,15 +364,22 @@ def build_efficiency_table(
     band_order: list[str],
     antenna_data: Antenna | None,
     link_by_item: Callable[[dict[str, object]], str] | None = None,
+    keep_order: bool = False,
 ) -> EfficiencyTable:
-    sorted_band_items = sorted(
-        band_data_rows,
-        key=lambda x: (
-            band_order.index(str(x["band"])) if str(x["band"]) in band_order else 999,
-            _filename_timestamp_key(str(x.get("file") or "")),
-            float(x["f0_mhz"]) if isinstance(x["f0_mhz"], (int, float)) else 0.0,
-        ),
-    )
+    """keep_order: columns in the order of band_data_rows, instead of band and time."""
+    if keep_order:
+        sorted_band_items = list(band_data_rows)
+    else:
+        sorted_band_items = sorted(
+            band_data_rows,
+            key=lambda x: (
+                band_order.index(str(x["band"]))
+                if str(x["band"]) in band_order
+                else 999,
+                _filename_timestamp_key(str(x.get("file") or "")),
+                float(x["f0_mhz"]) if isinstance(x["f0_mhz"], (int, float)) else 0.0,
+            ),
+        )
 
     seen: dict[str, int] = {}
     band_columns: list[str] = []

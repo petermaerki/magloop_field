@@ -6,6 +6,8 @@ VALUES_SUFFIX = "_VALUES"
 SKIP_VALUES_FILENAME_SUFFIX = "_SKIP_values.py"
 SVG_EXTENSION = ".svg"
 MEASUREMENTS_SUBDIR = "s1p_measurements"
+MEASUREMENT_INFO_EXTENSION = ".json"
+"""Optional file next to the .s1p file, same stem"""
 DIRECTORY_S1P_RESULTS = "s1p_results"
 CAP_VALUES_TAGS = ("CAP_NIX", "CAP_OFF", "CAP_100P", "CAP_560P")
 

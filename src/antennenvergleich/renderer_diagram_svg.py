@@ -5,7 +5,7 @@ import math
 from typing import NamedTuple
 
 from .antenna_calculations import (
-    _make_calc,
+    make_calc,
 )
 from .constants import BANDS, C_LAMBDA_LIMIT_0p2
 from .datatypes import Antenna
@@ -462,7 +462,7 @@ class Diagramm_eta_f_svg(_DiagramSvgBase):
     def _points_for_antenna(self, antenna: Antenna) -> list[_Point]:
         pts: list[_Point] = []
         for bd in antenna.bands:
-            calc = _make_calc(antenna, bd)
+            calc = make_calc(antenna, bd)
             if calc.eta > 0:
                 pts.append(_Point(bd.f_Hz.value, calc.eta, calc.C_lambda >= C_LAMBDA_LIMIT_0p2))
         pts.sort()
@@ -505,7 +505,7 @@ class Diagramm_eta_C_lambda_svg(_DiagramSvgBase):
     def _points_for_antenna(self, antenna: Antenna) -> list[_Point]:
         pts: list[_Point] = []
         for bd in antenna.bands:
-            calc = _make_calc(antenna, bd)
+            calc = make_calc(antenna, bd)
             if calc.eta > 0:
                 pts.append(_Point(calc.C_lambda, calc.eta, calc.C_lambda >= C_LAMBDA_LIMIT_0p2))
         pts.sort()

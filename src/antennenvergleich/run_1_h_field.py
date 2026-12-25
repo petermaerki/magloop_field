@@ -4,9 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from antennenvergleich . h_field_dump import HFieldData
-
 from antennenvergleich import loop_directories
+from antennenvergleich.h_field_dump import HFieldData
 
 
 def _iter_h_field_files() -> list[Path]:

@@ -2,5 +2,5 @@
   "location": "slackline",
   "orientation": "par_haus",
   "elevation_m": 5.746,
-  "skip": true
+  "skip_on_overview": true
 }

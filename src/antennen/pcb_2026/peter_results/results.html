@@ -1,0 +1,1473 @@
+<!-- Automatically generated file by run_results.py. Do not edit manually. -->
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Selfmade 2026_pcb draft HB9ISP: Einfluss der Höhe</title>
+    <link rel="stylesheet" href="../../../../static/css/style_antenna.css">
+</head>
+<body>
+
+
+
+<h1>Selfmade 2026_pcb draft HB9ISP: Einfluss der Höhe</h1>
+
+<h2>Strahlungswiderstand über 100 % reflektierendem Boden</h2>
+<p>
+    <a href="RR_mirror_lambda.svg"><img class="eta-picture" src="RR_mirror_lambda.svg" alt="RR_mirror_lambda.svg"></a>
+</p>
+
+<p>
+Höhe (elevation_m): Zentrum der Loop über Boden.<br>
+Freiraum: <i>R</i><sub>R</sub> ohne Einfluss des Bodens.<br>
+Spiegel: <i>R</i><sub>R</sub> über ebenem, 100 % reflektierendem Boden, gerechnet mit radiation_resistance.py. Echter Boden reflektiert weniger.<br>
+<i>R</i><sub>Antenne</sub>: Verlustwiderstand der Antenne alleine, ohne Boden. Extrapolation von <i>R</i><sub>Loss</sub> Spiegel auf unendliche Höhe mit dem Fit <i>R</i><sub>Loss</sub> = <i>R</i><sub>Antenne</sub> + k / h³. Der Exponent 3 ist empirisch.
+</p>
+
+
+
+<h2>40m, slackline, par_haus</h2>
+
+<p>
+    <a href="RT_elevation_40m.svg"><img class="eta-picture" src="RT_elevation_40m.svg" alt="RT_elevation_40m.svg"></a>
+</p>
+
+<p>
+    <a href="eta_elevation_40m.svg"><img class="eta-picture" src="eta_elevation_40m.svg" alt="eta_elevation_40m.svg"></a>
+</p>
+
+
+<table class="compact">
+    <tbody>
+        
+        <tr class="band-row">
+            <td>Band</td>
+            <td class="unit"></td>
+            
+            <td class="val">40m</td>
+            
+            <td class="val">40m</td>
+            
+            <td class="val">40m</td>
+            
+            <td class="val">40m</td>
+            
+        </tr>
+        
+        <tr class="band-row">
+            <td>elevation_m</td>
+            <td class="unit">m</td>
+            
+            <td class="val">2.107</td>
+            
+            <td class="val">2.992</td>
+            
+            <td class="val">4.398</td>
+            
+            <td class="val">5.746</td>
+            
+        </tr>
+        
+        
+        <tr>
+            <td title="Center frequency of the considered band.">Frequency <i>f</i></td>
+            <td class="unit">MHz</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1144_decagon_slackline_par_haus_ub_2m107_Hmin_klebeband_7MHz.s1p">7.080</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1141_decagon_slackline_par_haus_ub_2m992_Hmin_klebeband_7MHz.s1p">7.080</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1137_decagon_slackline_par_haus_ub_4m398_Hmin_klebeband_7MHz.s1p">7.080</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1134_decagon_slackline_par_haus_ub_5m746_Hmin_klebeband_7MHz.s1p">7.080</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="C/λ = π·D·f/c — Loop circumference relative to wavelength. &lt; 0.1: electrically small, calculations reliable. 0.1–0.3: increasing deviation. &gt; 0.3: small-loop approximation questionable.">C/λ</td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.05</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.05</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.05</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.05</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Qualitative accuracy of the small-loop approximation based on C/λ.">Calculation accuracy</td>
+            <td class="unit"></td>
+            
+            <td class="val" title="C/λ = 0.0519 &lt; 0.1: electrically small loop, small-loop approximation reliable.">accurate</td>
+            
+            <td class="val" title="C/λ = 0.0519 &lt; 0.1: electrically small loop, small-loop approximation reliable.">accurate</td>
+            
+            <td class="val" title="C/λ = 0.0519 &lt; 0.1: electrically small loop, small-loop approximation reliable.">accurate</td>
+            
+            <td class="val" title="C/λ = 0.0519 &lt; 0.1: electrically small loop, small-loop approximation reliable.">accurate</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Intrinsic bandwidth of the resonant circuit, often similar to the bandwidth at SWR 2.62.">Intrinsic bandwidth <i>B</i><sub>int</sub></td>
+            <td class="unit">kHz</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1144_decagon_slackline_par_haus_ub_2m107_Hmin_klebeband_7MHz.s1p">5.6</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1141_decagon_slackline_par_haus_ub_2m992_Hmin_klebeband_7MHz.s1p">5.1</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1137_decagon_slackline_par_haus_ub_4m398_Hmin_klebeband_7MHz.s1p">5.0</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1134_decagon_slackline_par_haus_ub_5m746_Hmin_klebeband_7MHz.s1p">4.9</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Source of the intrinsic bandwidth value.">Source of B<sub>int</sub></td>
+            <td class="unit"></td>
+            
+            <td class="val merged" colspan="4" title="S-Parameters">S-Parameters</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent diameter of the loop.">Loop diameter <i>D</i></td>
+            <td class="unit">m</td>
+            
+            <td class="val merged" colspan="4" title="temporaerer Wert grob geschaetzt aus Berechnung">0.700</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent conductor diameter of the loop.">Conductor diameter <i>d</i></td>
+            <td class="unit">m</td>
+            
+            <td class="val merged" colspan="4" title="äquiv. Rohrdurchmesser = Umfang/pi">0.097</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Number of loop turns.">Loop count <i>n</i></td>
+            <td class="unit">1</td>
+            
+            <td class="val merged" colspan="4" title="">1</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Calculated inductance of the loop.">Inductance <i>L</i></td>
+            <td class="unit">H</td>
+            
+            <td class="val merged" colspan="4" title="Computed from geometry and measurement data.">9.05e-07</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Required resonance capacitance at the band frequency.">Capacitance <i>C</i></td>
+            <td class="unit">pF</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">558</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">558</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">558</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">558</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Unloaded Q factor, estimated from f / bandwidth.">Unloaded Q<sub>0</sub></td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">1257</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">1375</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">1429</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">1456</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Total damping resistance of the resonant circuit.">Damping resistance <i>R</i><sub>T</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0320</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0293</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0282</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0277</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent radiation resistance of the antenna.">Radiation resistance <i>R</i><sub>R</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.00144</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.00144</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.00144</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.00144</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loss resistance: R_T - R_R.">Loss resistance <i>R</i><sub>Loss</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0306</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0278</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0267</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0262</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Power towards the antenna feed point&lt;br&gt;(forward power after cable losses; a portion may be reflected due to SWR mismatch).">Power to antenna <i>P</i><sub>fwd</sub></td>
+            <td class="unit">W</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Minimales SWR am Antennenfusspunkt.">swr_min_ant</td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1144_decagon_slackline_par_haus_ub_2m107_Hmin_klebeband_7MHz.s1p">1.23</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1141_decagon_slackline_par_haus_ub_2m992_Hmin_klebeband_7MHz.s1p">1.18</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1137_decagon_slackline_par_haus_ub_4m398_Hmin_klebeband_7MHz.s1p">1.35</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1134_decagon_slackline_par_haus_ub_5m746_Hmin_klebeband_7MHz.s1p">1.44</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Mismatch efficiency from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">eta<sub>SWR_ant</sub></td>
+            <td class="unit">%</td>
+            
+            <td class="val" title="[20261224_1144_decagon_slackline_par_haus_ub_2m107_Hmin_klebeband_7MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">98.9</td>
+            
+            <td class="val" title="[20261224_1141_decagon_slackline_par_haus_ub_2m992_Hmin_klebeband_7MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">99.3</td>
+            
+            <td class="val" title="[20261224_1137_decagon_slackline_par_haus_ub_4m398_Hmin_klebeband_7MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">97.8</td>
+            
+            <td class="val" title="[20261224_1134_decagon_slackline_par_haus_ub_5m746_Hmin_klebeband_7MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">96.7</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Power in antenna load: P_load = P_fwd * eta_SWR_ant.">Power antenna load <i>P</i><sub>load</sub></td>
+            <td class="unit">W</td>
+            
+            <td class="val" title="[20261224_1144_decagon_slackline_par_haus_ub_2m107_Hmin_klebeband_7MHz_VALUES.py] Computed from P_fwd and swr_min.">99</td>
+            
+            <td class="val" title="[20261224_1141_decagon_slackline_par_haus_ub_2m992_Hmin_klebeband_7MHz_VALUES.py] Computed from P_fwd and swr_min.">99</td>
+            
+            <td class="val" title="[20261224_1137_decagon_slackline_par_haus_ub_4m398_Hmin_klebeband_7MHz_VALUES.py] Computed from P_fwd and swr_min.">98</td>
+            
+            <td class="val" title="[20261224_1134_decagon_slackline_par_haus_ub_5m746_Hmin_klebeband_7MHz_VALUES.py] Computed from P_fwd and swr_min.">97</td>
+            
+        </tr>
+        
+        <tr class="eff-row">
+            <td title="Total efficiency: (R_R / R_T) * eta_SWR_ant."><b>Antenna efficiency <i>η</i></b></td>
+            <td class="unit"><b>%</b></td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">4.44</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">4.88</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">4.99</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">5.03</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py)."><i>R</i><sub>R</sub> Spiegel</td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.00265</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.00251</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.00224</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.00196</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loss resistance: R_T - R_R Spiegel."><i>R</i><sub>Loss</sub> Spiegel</td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.0294</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.0268</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.0259</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.0257</td>
+            
+        </tr>
+        
+        <tr class="eff-row">
+            <td title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant."><b>Antenna efficiency <i>η</i> Spiegel</b></td>
+            <td class="unit"><b>%</b></td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">8.17</td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">8.51</td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">7.79</td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">6.84</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loop current at the reference power.">Loop current <i>I</i> rms</td>
+            <td class="unit">A</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">55.57</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">58.25</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">58.92</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">59.13</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Voltage across the loop at resonance.">Loop voltage <i>U</i><sub>loop</sub> rms</td>
+            <td class="unit">V</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">2238</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">2346</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">2373</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">2381</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Magnetic dipole moment of the loop.">Magnetic dipole moment <i>m</i></td>
+            <td class="unit">A m²</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">21.386</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">22.418</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">22.674</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">22.757</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Direct link to calculator using the same parameters as this column.">Link to calculator</td>
+            <td class="unit"></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=7079856&amp;bw_Hz=5632&amp;Pfwd_W=100.0&amp;swr_min=1.2324" class="calculator-link">calculator</a></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=7079856&amp;bw_Hz=5147&amp;Pfwd_W=100.0&amp;swr_min=1.1755" class="calculator-link">calculator</a></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=7079856&amp;bw_Hz=4953&amp;Pfwd_W=100.0&amp;swr_min=1.3483" class="calculator-link">calculator</a></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=7079856&amp;bw_Hz=4863&amp;Pfwd_W=100.0&amp;swr_min=1.442" class="calculator-link">calculator</a></td>
+            
+        </tr>
+        
+    </tbody>
+</table>
+
+
+
+<hr>
+
+<h2>20m, slackline, par_haus</h2>
+
+<p>
+    <a href="RT_elevation_20m.svg"><img class="eta-picture" src="RT_elevation_20m.svg" alt="RT_elevation_20m.svg"></a>
+</p>
+
+<p>
+    <a href="eta_elevation_20m.svg"><img class="eta-picture" src="eta_elevation_20m.svg" alt="eta_elevation_20m.svg"></a>
+</p>
+
+
+<table class="compact">
+    <tbody>
+        
+        <tr class="band-row">
+            <td>Band</td>
+            <td class="unit"></td>
+            
+            <td class="val">20m</td>
+            
+            <td class="val">20m</td>
+            
+            <td class="val">20m</td>
+            
+            <td class="val">20m</td>
+            
+        </tr>
+        
+        <tr class="band-row">
+            <td>elevation_m</td>
+            <td class="unit">m</td>
+            
+            <td class="val">2.107</td>
+            
+            <td class="val">2.992</td>
+            
+            <td class="val">3.690</td>
+            
+            <td class="val">5.746</td>
+            
+        </tr>
+        
+        
+        <tr>
+            <td title="Center frequency of the considered band.">Frequency <i>f</i></td>
+            <td class="unit">MHz</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1118_decagon_slackline_par_haus_ub_2m107_H51_14MHz.s1p">14.170</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1112_decagon_slackline_par_haus_ub_2m992_H51_14MHz.s1p">14.177</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1108_decagon_slackline_par_haus_ub_3m690_H51_14MHz.s1p">14.177</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1035_decagon_slackline_par_haus_ub_5m746_H51_14MHz.s1p">14.177</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="C/λ = π·D·f/c — Loop circumference relative to wavelength. &lt; 0.1: electrically small, calculations reliable. 0.1–0.3: increasing deviation. &gt; 0.3: small-loop approximation questionable.">C/λ</td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.10</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.10</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.10</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.10</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Qualitative accuracy of the small-loop approximation based on C/λ.">Calculation accuracy</td>
+            <td class="unit"></td>
+            
+            <td class="val clambda-0p1" title="C/λ = 0.1039 (0.1–0.2): minor deviations from small-loop model expected.">moderate</td>
+            
+            <td class="val clambda-0p1" title="C/λ = 0.1040 (0.1–0.2): minor deviations from small-loop model expected.">moderate</td>
+            
+            <td class="val clambda-0p1" title="C/λ = 0.1040 (0.1–0.2): minor deviations from small-loop model expected.">moderate</td>
+            
+            <td class="val clambda-0p1" title="C/λ = 0.1040 (0.1–0.2): minor deviations from small-loop model expected.">moderate</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Intrinsic bandwidth of the resonant circuit, often similar to the bandwidth at SWR 2.62.">Intrinsic bandwidth <i>B</i><sub>int</sub></td>
+            <td class="unit">kHz</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1118_decagon_slackline_par_haus_ub_2m107_H51_14MHz.s1p">16.0</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1112_decagon_slackline_par_haus_ub_2m992_H51_14MHz.s1p">13.4</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1108_decagon_slackline_par_haus_ub_3m690_H51_14MHz.s1p">12.1</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1035_decagon_slackline_par_haus_ub_5m746_H51_14MHz.s1p">10.4</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Source of the intrinsic bandwidth value.">Source of B<sub>int</sub></td>
+            <td class="unit"></td>
+            
+            <td class="val merged" colspan="4" title="S-Parameters">S-Parameters</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent diameter of the loop.">Loop diameter <i>D</i></td>
+            <td class="unit">m</td>
+            
+            <td class="val merged" colspan="4" title="temporaerer Wert grob geschaetzt aus Berechnung">0.700</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent conductor diameter of the loop.">Conductor diameter <i>d</i></td>
+            <td class="unit">m</td>
+            
+            <td class="val merged" colspan="4" title="äquiv. Rohrdurchmesser = Umfang/pi">0.097</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Number of loop turns.">Loop count <i>n</i></td>
+            <td class="unit">1</td>
+            
+            <td class="val merged" colspan="4" title="">1</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Calculated inductance of the loop.">Inductance <i>L</i></td>
+            <td class="unit">H</td>
+            
+            <td class="val merged" colspan="4" title="Computed from geometry and measurement data.">9.05e-07</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Required resonance capacitance at the band frequency.">Capacitance <i>C</i></td>
+            <td class="unit">pF</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">139</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">139</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">139</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">139</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Unloaded Q factor, estimated from f / bandwidth.">Unloaded Q<sub>0</sub></td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">884</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">1061</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">1174</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">1359</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Total damping resistance of the resonant circuit.">Damping resistance <i>R</i><sub>T</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0911</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0760</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0687</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0593</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent radiation resistance of the antenna.">Radiation resistance <i>R</i><sub>R</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0232</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0232</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0232</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0232</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loss resistance: R_T - R_R.">Loss resistance <i>R</i><sub>Loss</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0680</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0528</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0455</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0361</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Power towards the antenna feed point&lt;br&gt;(forward power after cable losses; a portion may be reflected due to SWR mismatch).">Power to antenna <i>P</i><sub>fwd</sub></td>
+            <td class="unit">W</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Minimales SWR am Antennenfusspunkt.">swr_min_ant</td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1118_decagon_slackline_par_haus_ub_2m107_H51_14MHz.s1p">1.56</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1112_decagon_slackline_par_haus_ub_2m992_H51_14MHz.s1p">1.70</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1108_decagon_slackline_par_haus_ub_3m690_H51_14MHz.s1p">1.24</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1035_decagon_slackline_par_haus_ub_5m746_H51_14MHz.s1p">1.54</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Mismatch efficiency from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">eta<sub>SWR_ant</sub></td>
+            <td class="unit">%</td>
+            
+            <td class="val" title="[20261224_1118_decagon_slackline_par_haus_ub_2m107_H51_14MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">95.2</td>
+            
+            <td class="val" title="[20261224_1112_decagon_slackline_par_haus_ub_2m992_H51_14MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">93.3</td>
+            
+            <td class="val" title="[20261224_1108_decagon_slackline_par_haus_ub_3m690_H51_14MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">98.9</td>
+            
+            <td class="val" title="[20261224_1035_decagon_slackline_par_haus_ub_5m746_H51_14MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">95.5</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Power in antenna load: P_load = P_fwd * eta_SWR_ant.">Power antenna load <i>P</i><sub>load</sub></td>
+            <td class="unit">W</td>
+            
+            <td class="val" title="[20261224_1118_decagon_slackline_par_haus_ub_2m107_H51_14MHz_VALUES.py] Computed from P_fwd and swr_min.">95</td>
+            
+            <td class="val" title="[20261224_1112_decagon_slackline_par_haus_ub_2m992_H51_14MHz_VALUES.py] Computed from P_fwd and swr_min.">93</td>
+            
+            <td class="val" title="[20261224_1108_decagon_slackline_par_haus_ub_3m690_H51_14MHz_VALUES.py] Computed from P_fwd and swr_min.">99</td>
+            
+            <td class="val" title="[20261224_1035_decagon_slackline_par_haus_ub_5m746_H51_14MHz_VALUES.py] Computed from P_fwd and swr_min.">96</td>
+            
+        </tr>
+        
+        <tr class="eff-row">
+            <td title="Total efficiency: (R_R / R_T) * eta_SWR_ant."><b>Antenna efficiency <i>η</i></b></td>
+            <td class="unit"><b>%</b></td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">24.2</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">28.5</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">33.4</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">37.4</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py)."><i>R</i><sub>R</sub> Spiegel</td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.0334</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.0272</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.0227</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.0147</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loss resistance: R_T - R_R Spiegel."><i>R</i><sub>Loss</sub> Spiegel</td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.0578</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.0488</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.0460</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.0446</td>
+            
+        </tr>
+        
+        <tr class="eff-row">
+            <td title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant."><b>Antenna efficiency <i>η</i> Spiegel</b></td>
+            <td class="unit"><b>%</b></td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">34.8</td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">33.4</td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">32.7</td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">23.7</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loop current at the reference power.">Loop current <i>I</i> rms</td>
+            <td class="unit">A</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">32.31</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">35.04</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">37.94</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">40.13</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Voltage across the loop at resonance.">Loop voltage <i>U</i><sub>loop</sub> rms</td>
+            <td class="unit">V</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">2604</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">2826</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">3059</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">3236</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Magnetic dipole moment of the loop.">Magnetic dipole moment <i>m</i></td>
+            <td class="unit">A m²</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">12.436</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">13.485</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">14.601</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">15.443</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Direct link to calculator using the same parameters as this column.">Link to calculator</td>
+            <td class="unit"></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=14169894&amp;bw_Hz=16021&amp;Pfwd_W=100.0&amp;swr_min=1.5646" class="calculator-link">calculator</a></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=14177246&amp;bw_Hz=13362&amp;Pfwd_W=100.0&amp;swr_min=1.697" class="calculator-link">calculator</a></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=14177246&amp;bw_Hz=12076&amp;Pfwd_W=100.0&amp;swr_min=1.2377" class="calculator-link">calculator</a></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=14177246&amp;bw_Hz=10430&amp;Pfwd_W=100.0&amp;swr_min=1.5363" class="calculator-link">calculator</a></td>
+            
+        </tr>
+        
+    </tbody>
+</table>
+
+
+
+<h2>20m, Vergleich par_haus / senkr_haus</h2>
+
+
+<table class="compact">
+    <tbody>
+        
+        <tr class="band-row">
+            <td>Band</td>
+            <td class="unit"></td>
+            
+            <td class="val">20m</td>
+            
+            <td class="val">20m</td>
+            
+        </tr>
+        
+        <tr class="band-row">
+            <td>elevation_m</td>
+            <td class="unit">m</td>
+            
+            <td class="val">5.746</td>
+            
+            <td class="val">5.746</td>
+            
+        </tr>
+        
+        <tr class="band-row">
+            <td>orientation</td>
+            <td class="unit"></td>
+            
+            <td class="val">par_haus</td>
+            
+            <td class="val">senkr_haus</td>
+            
+        </tr>
+        
+        
+        <tr>
+            <td title="Center frequency of the considered band.">Frequency <i>f</i></td>
+            <td class="unit">MHz</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1035_decagon_slackline_par_haus_ub_5m746_H51_14MHz.s1p">14.177</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1102_decagon_slackline_senkr_haus_ub_5m746_H51_14MHz.s1p">14.177</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="C/λ = π·D·f/c — Loop circumference relative to wavelength. &lt; 0.1: electrically small, calculations reliable. 0.1–0.3: increasing deviation. &gt; 0.3: small-loop approximation questionable.">C/λ</td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.10</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.10</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Qualitative accuracy of the small-loop approximation based on C/λ.">Calculation accuracy</td>
+            <td class="unit"></td>
+            
+            <td class="val clambda-0p1" title="C/λ = 0.1040 (0.1–0.2): minor deviations from small-loop model expected.">moderate</td>
+            
+            <td class="val clambda-0p1" title="C/λ = 0.1040 (0.1–0.2): minor deviations from small-loop model expected.">moderate</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Intrinsic bandwidth of the resonant circuit, often similar to the bandwidth at SWR 2.62.">Intrinsic bandwidth <i>B</i><sub>int</sub></td>
+            <td class="unit">kHz</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1035_decagon_slackline_par_haus_ub_5m746_H51_14MHz.s1p">10.4</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1102_decagon_slackline_senkr_haus_ub_5m746_H51_14MHz.s1p">10.4</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Source of the intrinsic bandwidth value.">Source of B<sub>int</sub></td>
+            <td class="unit"></td>
+            
+            <td class="val merged" colspan="2" title="S-Parameters">S-Parameters</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent diameter of the loop.">Loop diameter <i>D</i></td>
+            <td class="unit">m</td>
+            
+            <td class="val merged" colspan="2" title="temporaerer Wert grob geschaetzt aus Berechnung">0.700</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent conductor diameter of the loop.">Conductor diameter <i>d</i></td>
+            <td class="unit">m</td>
+            
+            <td class="val merged" colspan="2" title="äquiv. Rohrdurchmesser = Umfang/pi">0.097</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Number of loop turns.">Loop count <i>n</i></td>
+            <td class="unit">1</td>
+            
+            <td class="val merged" colspan="2" title="">1</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Calculated inductance of the loop.">Inductance <i>L</i></td>
+            <td class="unit">H</td>
+            
+            <td class="val merged" colspan="2" title="Computed from geometry and measurement data.">9.05e-07</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Required resonance capacitance at the band frequency.">Capacitance <i>C</i></td>
+            <td class="unit">pF</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">139</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">139</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Unloaded Q factor, estimated from f / bandwidth.">Unloaded Q<sub>0</sub></td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">1359</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">1359</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Total damping resistance of the resonant circuit.">Damping resistance <i>R</i><sub>T</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0593</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0593</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent radiation resistance of the antenna.">Radiation resistance <i>R</i><sub>R</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0232</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0232</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loss resistance: R_T - R_R.">Loss resistance <i>R</i><sub>Loss</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0361</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0361</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Power towards the antenna feed point&lt;br&gt;(forward power after cable losses; a portion may be reflected due to SWR mismatch).">Power to antenna <i>P</i><sub>fwd</sub></td>
+            <td class="unit">W</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Minimales SWR am Antennenfusspunkt.">swr_min_ant</td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1035_decagon_slackline_par_haus_ub_5m746_H51_14MHz.s1p">1.54</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1102_decagon_slackline_senkr_haus_ub_5m746_H51_14MHz.s1p">1.42</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Mismatch efficiency from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">eta<sub>SWR_ant</sub></td>
+            <td class="unit">%</td>
+            
+            <td class="val" title="[20261224_1035_decagon_slackline_par_haus_ub_5m746_H51_14MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">95.5</td>
+            
+            <td class="val" title="[20261224_1102_decagon_slackline_senkr_haus_ub_5m746_H51_14MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">97.0</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Power in antenna load: P_load = P_fwd * eta_SWR_ant.">Power antenna load <i>P</i><sub>load</sub></td>
+            <td class="unit">W</td>
+            
+            <td class="val" title="[20261224_1035_decagon_slackline_par_haus_ub_5m746_H51_14MHz_VALUES.py] Computed from P_fwd and swr_min.">96</td>
+            
+            <td class="val" title="[20261224_1102_decagon_slackline_senkr_haus_ub_5m746_H51_14MHz_VALUES.py] Computed from P_fwd and swr_min.">97</td>
+            
+        </tr>
+        
+        <tr class="eff-row">
+            <td title="Total efficiency: (R_R / R_T) * eta_SWR_ant."><b>Antenna efficiency <i>η</i></b></td>
+            <td class="unit"><b>%</b></td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">37.4</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">37.9</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py)."><i>R</i><sub>R</sub> Spiegel</td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.0147</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.0147</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loss resistance: R_T - R_R Spiegel."><i>R</i><sub>Loss</sub> Spiegel</td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.0446</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.0446</td>
+            
+        </tr>
+        
+        <tr class="eff-row">
+            <td title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant."><b>Antenna efficiency <i>η</i> Spiegel</b></td>
+            <td class="unit"><b>%</b></td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">23.7</td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">24.1</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loop current at the reference power.">Loop current <i>I</i> rms</td>
+            <td class="unit">A</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">40.13</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">40.43</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Voltage across the loop at resonance.">Loop voltage <i>U</i><sub>loop</sub> rms</td>
+            <td class="unit">V</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">3236</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">3260</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Magnetic dipole moment of the loop.">Magnetic dipole moment <i>m</i></td>
+            <td class="unit">A m²</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">15.443</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">15.560</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Direct link to calculator using the same parameters as this column.">Link to calculator</td>
+            <td class="unit"></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=14177246&amp;bw_Hz=10430&amp;Pfwd_W=100.0&amp;swr_min=1.5363" class="calculator-link">calculator</a></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=14177246&amp;bw_Hz=10433&amp;Pfwd_W=100.0&amp;swr_min=1.4182" class="calculator-link">calculator</a></td>
+            
+        </tr>
+        
+    </tbody>
+</table>
+
+
+
+<hr>
+
+<h2>10m, slackline, par_haus</h2>
+
+<p>
+    <a href="RT_elevation_10m.svg"><img class="eta-picture" src="RT_elevation_10m.svg" alt="RT_elevation_10m.svg"></a>
+</p>
+
+<p>
+    <a href="eta_elevation_10m.svg"><img class="eta-picture" src="eta_elevation_10m.svg" alt="eta_elevation_10m.svg"></a>
+</p>
+
+
+<table class="compact">
+    <tbody>
+        
+        <tr class="band-row">
+            <td>Band</td>
+            <td class="unit"></td>
+            
+            <td class="val">10m</td>
+            
+            <td class="val">10m</td>
+            
+            <td class="val">10m</td>
+            
+            <td class="val">10m</td>
+            
+        </tr>
+        
+        <tr class="band-row">
+            <td>elevation_m</td>
+            <td class="unit">m</td>
+            
+            <td class="val">2.107</td>
+            
+            <td class="val">2.992</td>
+            
+            <td class="val">4.398</td>
+            
+            <td class="val">5.746</td>
+            
+        </tr>
+        
+        
+        <tr>
+            <td title="Center frequency of the considered band.">Frequency <i>f</i></td>
+            <td class="unit">MHz</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1203_decagon_slackline_par_haus_ub_2m107_H_29MHz.s1p">28.876</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1159_decagon_slackline_par_haus_ub_2m992_H_29MHz.s1p">28.843</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1156_decagon_slackline_par_haus_ub_4m398_H_29MHz.s1p">28.843</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1152_decagon_slackline_par_haus_ub_5m746_H_29MHz.s1p">28.843</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="C/λ = π·D·f/c — Loop circumference relative to wavelength. &lt; 0.1: electrically small, calculations reliable. 0.1–0.3: increasing deviation. &gt; 0.3: small-loop approximation questionable.">C/λ</td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.21</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.21</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.21</td>
+            
+            <td class="val" title="Computed: C/λ = π·D·f/c">0.21</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Qualitative accuracy of the small-loop approximation based on C/λ.">Calculation accuracy</td>
+            <td class="unit"></td>
+            
+            <td class="val clambda-0p2" title="C/λ = 0.2118 (0.2–0.3): noticeable deviations from small-loop model.">reduced</td>
+            
+            <td class="val clambda-0p2" title="C/λ = 0.2116 (0.2–0.3): noticeable deviations from small-loop model.">reduced</td>
+            
+            <td class="val clambda-0p2" title="C/λ = 0.2116 (0.2–0.3): noticeable deviations from small-loop model.">reduced</td>
+            
+            <td class="val clambda-0p2" title="C/λ = 0.2116 (0.2–0.3): noticeable deviations from small-loop model.">reduced</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Intrinsic bandwidth of the resonant circuit, often similar to the bandwidth at SWR 2.62.">Intrinsic bandwidth <i>B</i><sub>int</sub></td>
+            <td class="unit">kHz</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1203_decagon_slackline_par_haus_ub_2m107_H_29MHz.s1p">73.8</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1159_decagon_slackline_par_haus_ub_2m992_H_29MHz.s1p">69.8</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1156_decagon_slackline_par_haus_ub_4m398_H_29MHz.s1p">97.4</td>
+            
+            <td class="val" title="s1p model fit: 20261224_1152_decagon_slackline_par_haus_ub_5m746_H_29MHz.s1p">110.5</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Source of the intrinsic bandwidth value.">Source of B<sub>int</sub></td>
+            <td class="unit"></td>
+            
+            <td class="val merged" colspan="4" title="S-Parameters">S-Parameters</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent diameter of the loop.">Loop diameter <i>D</i></td>
+            <td class="unit">m</td>
+            
+            <td class="val merged" colspan="4" title="temporaerer Wert grob geschaetzt aus Berechnung">0.700</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent conductor diameter of the loop.">Conductor diameter <i>d</i></td>
+            <td class="unit">m</td>
+            
+            <td class="val merged" colspan="4" title="äquiv. Rohrdurchmesser = Umfang/pi">0.097</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Number of loop turns.">Loop count <i>n</i></td>
+            <td class="unit">1</td>
+            
+            <td class="val merged" colspan="4" title="">1</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Calculated inductance of the loop.">Inductance <i>L</i></td>
+            <td class="unit">H</td>
+            
+            <td class="val merged" colspan="4" title="Computed from geometry and measurement data.">9.05e-07</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Required resonance capacitance at the band frequency.">Capacitance <i>C</i></td>
+            <td class="unit">pF</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">33.6</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">33.6</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">33.6</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">33.6</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Unloaded Q factor, estimated from f / bandwidth.">Unloaded Q<sub>0</sub></td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">391</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">413</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">296</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">261</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Total damping resistance of the resonant circuit.">Damping resistance <i>R</i><sub>T</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.420</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.397</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.554</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.628</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Equivalent radiation resistance of the antenna.">Radiation resistance <i>R</i><sub>R</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.406</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.404</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.404</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.404</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loss resistance: R_T - R_R.">Loss resistance <i>R</i><sub>Loss</sub></td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.0136</td>
+            
+            <td class="val neg" title="Computed from geometry and measurement data.">-0.00730</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.150</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">0.224</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Power towards the antenna feed point&lt;br&gt;(forward power after cable losses; a portion may be reflected due to SWR mismatch).">Power to antenna <i>P</i><sub>fwd</sub></td>
+            <td class="unit">W</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+            <td class="val" title="typical power">100</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Minimales SWR am Antennenfusspunkt.">swr_min_ant</td>
+            <td class="unit">1</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1203_decagon_slackline_par_haus_ub_2m107_H_29MHz.s1p">1.14</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1159_decagon_slackline_par_haus_ub_2m992_H_29MHz.s1p">1.59</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1156_decagon_slackline_par_haus_ub_4m398_H_29MHz.s1p">1.30</td>
+            
+            <td class="val" title="s1p measurement: 20261224_1152_decagon_slackline_par_haus_ub_5m746_H_29MHz.s1p">1.47</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Mismatch efficiency from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">eta<sub>SWR_ant</sub></td>
+            <td class="unit">%</td>
+            
+            <td class="val" title="[20261224_1203_decagon_slackline_par_haus_ub_2m107_H_29MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">99.6</td>
+            
+            <td class="val" title="[20261224_1159_decagon_slackline_par_haus_ub_2m992_H_29MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">94.8</td>
+            
+            <td class="val" title="[20261224_1156_decagon_slackline_par_haus_ub_4m398_H_29MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">98.3</td>
+            
+            <td class="val" title="[20261224_1152_decagon_slackline_par_haus_ub_5m746_H_29MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">96.4</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Power in antenna load: P_load = P_fwd * eta_SWR_ant.">Power antenna load <i>P</i><sub>load</sub></td>
+            <td class="unit">W</td>
+            
+            <td class="val" title="[20261224_1203_decagon_slackline_par_haus_ub_2m107_H_29MHz_VALUES.py] Computed from P_fwd and swr_min.">100</td>
+            
+            <td class="val" title="[20261224_1159_decagon_slackline_par_haus_ub_2m992_H_29MHz_VALUES.py] Computed from P_fwd and swr_min.">95</td>
+            
+            <td class="val" title="[20261224_1156_decagon_slackline_par_haus_ub_4m398_H_29MHz_VALUES.py] Computed from P_fwd and swr_min.">98</td>
+            
+            <td class="val" title="[20261224_1152_decagon_slackline_par_haus_ub_5m746_H_29MHz_VALUES.py] Computed from P_fwd and swr_min.">96</td>
+            
+        </tr>
+        
+        <tr class="eff-row">
+            <td title="Total efficiency: (R_R / R_T) * eta_SWR_ant."><b>Antenna efficiency <i>η</i></b></td>
+            <td class="unit"><b>%</b></td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">96.4</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">96.6</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">71.8</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">62.0</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py)."><i>R</i><sub>R</sub> Spiegel</td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.251</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.242</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.417</td>
+            
+            <td class="val" title="Radiation resistance above 100 % reflecting ground (radiation_resistance.py).">0.493</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loss resistance: R_T - R_R Spiegel."><i>R</i><sub>Loss</sub> Spiegel</td>
+            <td class="unit">Ohm</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.169</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.156</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.137</td>
+            
+            <td class="val" title="Loss resistance: R_T - R_R Spiegel.">0.136</td>
+            
+        </tr>
+        
+        <tr class="eff-row">
+            <td title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant."><b>Antenna efficiency <i>η</i> Spiegel</b></td>
+            <td class="unit"><b>%</b></td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">59.5</td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">57.7</td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">74.0</td>
+            
+            <td class="val" title="Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.">75.6</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Loop current at the reference power.">Loop current <i>I</i> rms</td>
+            <td class="unit">A</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">15.40</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">15.45</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">13.32</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">12.38</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Voltage across the loop at resonance.">Loop voltage <i>U</i><sub>loop</sub> rms</td>
+            <td class="unit">V</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">2530</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">2535</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">2185</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">2032</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Magnetic dipole moment of the loop.">Magnetic dipole moment <i>m</i></td>
+            <td class="unit">A m²</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">5.927</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">5.947</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">5.127</td>
+            
+            <td class="val" title="Computed from geometry and measurement data.">4.766</td>
+            
+        </tr>
+        
+        <tr>
+            <td title="Direct link to calculator using the same parameters as this column.">Link to calculator</td>
+            <td class="unit"></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=28875967&amp;bw_Hz=73818&amp;Pfwd_W=100.0&amp;swr_min=1.1366" class="calculator-link">calculator</a></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=28842827&amp;bw_Hz=69813&amp;Pfwd_W=100.0&amp;swr_min=1.5888" class="calculator-link">calculator</a></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=28842827&amp;bw_Hz=97426&amp;Pfwd_W=100.0&amp;swr_min=1.2956" class="calculator-link">calculator</a></td>
+            
+            <td class="val" title="Open calculator with this band parameters."><a href="../../../../index.html?D_m=0.7&amp;d_m=0.0968&amp;n=1&amp;p_m=0.0&amp;f_Hz=28842827&amp;bw_Hz=110489&amp;Pfwd_W=100.0&amp;swr_min=1.4706" class="calculator-link">calculator</a></td>
+            
+        </tr>
+        
+    </tbody>
+</table>
+
+
+
+</body>
+</html>
