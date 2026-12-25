@@ -3,11 +3,13 @@
 
 from __future__ import annotations
 
+import concurrent.futures
 import contextlib
 import dataclasses
 import io
 import itertools
 import math
+import os
 import shutil
 from pathlib import Path
 
@@ -736,14 +738,33 @@ def make_chart(s1p_path: Path, filename_svg: Path) -> S1pValues:
     return s1p_values
 
 
-def main() -> None:
-    measurement_dirs = sorted(
-        p for p in DIRECTORY_SRC.rglob(MEASUREMENTS_SUBDIR) if p.is_dir()
-    )
-    if not measurement_dirs:
-        print(f"Keine Unterordner namens '{MEASUREMENTS_SUBDIR}' unter {DIRECTORY_SRC}")
+def _make_charts(jobs: list[tuple[Path, Path]]) -> None:
+    """Call make_chart(s1p_path, output_path) for every job, on all CPU cores."""
+    if len(jobs) <= 1:
+        for s1p_path, output_path in jobs:
+            make_chart(s1p_path, output_path)
+        return
 
-    processed_any = False
+    with concurrent.futures.ProcessPoolExecutor(
+        max_workers=min(len(jobs), os.cpu_count() or 1)
+    ) as executor:
+        futures = [executor.submit(make_chart, *job) for job in jobs]
+        try:
+            for future in concurrent.futures.as_completed(futures):
+                future.result()  # raises if make_chart failed
+        except BaseException:
+            executor.shutdown(cancel_futures=True)
+            raise
+
+
+def process_directories(directories: list[Path]) -> None:
+    """Process all s1p_measurements/ found below the given directories."""
+    measurement_dirs = sorted(
+        {p for d in directories for p in d.rglob(MEASUREMENTS_SUBDIR) if p.is_dir()}
+    )
+
+    jobs: list[tuple[Path, Path]] = []
+    results_dirs: list[Path] = []
     for s1p_dir in measurement_dirs:
         s1p_files = sorted(s1p_dir.rglob(f"*{S1P_EXTENSION}"))
         if not s1p_files:
@@ -753,8 +774,10 @@ def main() -> None:
         if results_dir.exists():
             shutil.rmtree(results_dir)
         results_dir.mkdir(parents=True, exist_ok=True)
+        results_dirs.append(results_dir)
         print(
-            f"Verarbeite {s1p_dir.relative_to(DIRECTORY_SRC)}: {len(s1p_files)} Datei(en)"
+            f"Verarbeite {s1p_dir.relative_to(DIRECTORY_SRC)}: {len(s1p_files)} Datei(en)",
+            flush=True,
         )
 
         for s1p_path in s1p_files:
@@ -764,17 +787,20 @@ def main() -> None:
                 / rel_parent
                 / (s1p_path.stem + SMITH_SUFFIX + SVG_EXTENSION)
             )
-            make_chart(s1p_path, output_path)
+            jobs.append((s1p_path, output_path))
 
+    if not jobs:
+        print(f"Keine {S1P_EXTENSION}-Dateien in '{MEASUREMENTS_SUBDIR}' gefunden.")
+        return
+
+    _make_charts(jobs)
+
+    for results_dir in results_dirs:
         write_cap_inductance_values(results_dir)
 
-        processed_any = True
 
-    if not processed_any:
-        print(
-            f"Keine {S1P_EXTENSION}-Dateien in Unterordnern namens '{MEASUREMENTS_SUBDIR}' unter {DIRECTORY_SRC}"
-        )
-
+def main() -> None:
+    process_directories([DIRECTORY_SRC])
     print("Fertig.")
 
 
