@@ -102,7 +102,7 @@ def test_tubby_21mhz_endfit_finds_plausible_q():
 
 def test_pcb_50mhz_endfit_matches_resonance():
     path = Path(
-        "src/antennen/pcb_2026/s1p_measurements/"
+        "src/antennen/decagon/s1p_measurements/"
         "20261123_1521_pcb_jana_50p1MHz.s1p"
     )
     freqs, gamma = run_0_s1p.load_s1p(path)
@@ -123,7 +123,7 @@ def test_pcb_50mhz_endfit_matches_resonance():
 
 def test_pcb_7mhz_endfit_uses_prefit_as_start():
     path = Path(
-        "src/antennen/pcb_2026/s1p_measurements/"
+        "src/antennen/decagon/s1p_measurements/"
         "20261123_1748_pcb_jana_7p0MHz.s1p"
     )
     freqs, gamma = run_0_s1p.load_s1p(path)

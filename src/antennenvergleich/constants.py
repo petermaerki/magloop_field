@@ -93,8 +93,8 @@ FESZ = Antenna(
 
 _PCB_HOEHE_M = 0.1
 _LEITERPAKET_BREITE_M = 0.052
-PETER_2026_PCB = Antenna(
-    name="2026_pcb",
+PETER_DECAGON = Antenna(
+    name="decagon",
     call="HB9ISP",
     D_m=FloatText(
         0.7,

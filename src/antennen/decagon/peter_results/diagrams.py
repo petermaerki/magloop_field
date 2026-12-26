@@ -14,9 +14,9 @@ import numpy as np
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
-from antennen.pcb_2026.antennendaten import ANTENNENDATEN
-from antennen.pcb_2026.peter_results import radiation_resistance
-from antennen.pcb_2026.peter_results.measurements import (
+from antennen.decagon.antennendaten import ANTENNENDATEN
+from antennen.decagon.peter_results import radiation_resistance
+from antennen.decagon.peter_results.measurements import (
     Measurement,
     SELECTION,
     fit_rloss,

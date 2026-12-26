@@ -12,8 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-from antennen.pcb_2026.antennendaten import ANTENNENDATEN
-from antennen.pcb_2026.peter_results import radiation_resistance
+from antennen.decagon.antennendaten import ANTENNENDATEN
+from antennen.decagon.peter_results import radiation_resistance
 from antennenvergleich.antenna_calculations import make_calc
 from antennenvergleich.constants import BANDS
 from antennenvergleich.constants_s1p import (

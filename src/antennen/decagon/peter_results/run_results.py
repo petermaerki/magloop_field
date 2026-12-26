@@ -15,9 +15,9 @@ from pathlib import Path
 
 import jinja2
 
-from antennen.pcb_2026.antennendaten import ANTENNENDATEN
-from antennen.pcb_2026.peter_results import diagrams
-from antennen.pcb_2026.peter_results.measurements import (
+from antennen.decagon.antennendaten import ANTENNENDATEN
+from antennen.decagon.peter_results import diagrams
+from antennen.decagon.peter_results.measurements import (
     Measurement,
     SELECTION,
     group_by_band,

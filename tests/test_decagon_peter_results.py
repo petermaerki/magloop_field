@@ -2,8 +2,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from antennen.pcb_2026.peter_results import radiation_resistance
-from antennen.pcb_2026.peter_results.measurements import fit_rloss
+from antennen.decagon.peter_results import radiation_resistance
+from antennen.decagon.peter_results.measurements import fit_rloss
 from magloop_field.calculations import AntennaCalculator
 
 FREQUENCIES_HZ = (7.08e6, 14.18e6, 28.85e6)

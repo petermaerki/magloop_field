@@ -18,7 +18,7 @@ import math
 import numpy as np
 from scipy.optimize import brentq
 
-from antennen.pcb_2026.antennendaten import ANTENNENDATEN
+from antennen.decagon.antennendaten import ANTENNENDATEN
 from antennenvergleich.constants import C_LIGHT_MS
 
 CAPACITOR_ON_TOP = True
