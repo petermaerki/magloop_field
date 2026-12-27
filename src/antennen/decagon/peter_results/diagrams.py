@@ -19,9 +19,9 @@ from antennen.decagon.peter_results import radiation_resistance
 from antennen.decagon.peter_results.measurements import (
     Measurement,
     SELECTION,
-    fit_rloss,
     group_by_band,
     mean_f_hz,
+    mean_rant_ohm,
 )
 from antennenvergleich.constants import C_LIGHT_MS
 
@@ -33,15 +33,18 @@ mpl.rcParams["svg.hashsalt"] = "peter_results"
 MEASURED_COLOR = "#257de0"
 RR_COLOR = "#f47230"
 MIRROR_COLOR = "#00b894"
-RLOSS_COLOR = "#191919"
+GROUND_COLOR = "#8b5a2b"
+RANT_COLOR = "#191919"
 BAND_COLORS = ("#6a4ce2", "#f2a600", "#ec4647")
 """For the diagram with all bands"""
 TEXT_COLOR = "#191919"
 TEXT_COLOR_SECONDARY = "#666666"
 
-RR_DIAGRAM_MAX_LAMBDA = 2.0
+RR_DIAGRAM_MAX_LAMBDA = 1.5
+RR_DIAGRAM_POINTS = 121
+"""The curves have a period of 0.5 lambda: 40 points per period"""
 RT_DIAGRAM_MAX_M = 10.0
-"""Higher than the measurements, to show the extrapolation of R_Loss"""
+"""The model is shown from GROUND_ELEVATION_MIN_M to this height"""
 
 
 @dataclasses.dataclass(frozen=True)
@@ -51,6 +54,8 @@ class Curve:
     color: str
     label: str
     linestyle: str = "-"
+    stack_labels: bool = False
+    """Points close together: values in the color of the curve, below the lowest point"""
 
 
 def _create_figure(title: str, xlabel: str, ylabel: str) -> tuple[Figure, Axes]:
@@ -72,13 +77,31 @@ def _save(fig: Figure, filename: str) -> str:
 
 
 def _label_values(ax: Axes, curves: list[Curve]) -> None:
-    """Label the highest curve above, the others below the point."""
+    """Label the highest curve above, the lowest below the point.
+
+    In between: on the side with more space.
+    """
+    stacked = [c for c in curves if c.stack_labels]
     for i, x in enumerate(curves[0].x):
-        for rank, y in enumerate(sorted((c.y[i] for c in curves), reverse=True)):
+        for line, c in enumerate(stacked):
+            ax.annotate(
+                f"{c.y[i]:.3g}",
+                (x, min(s.y[i] for s in stacked)),
+                xytext=(0, -17 - 11 * line),
+                textcoords="offset points",
+                ha="center",
+                color=c.color,
+                bbox={"facecolor": "white", "edgecolor": "none", "pad": 0.5},
+            )
+        ys = sorted((c.y[i] for c in curves if not c.stack_labels), reverse=True)
+        for rank, y in enumerate(ys):
+            above = rank == 0 or (
+                rank < len(ys) - 1 and ys[rank - 1] - y > y - ys[rank + 1]
+            )
             ax.annotate(
                 f"{y:.3g}",
                 (x, y),
-                xytext=(0, 9 if rank == 0 else -17),
+                xytext=(0, 9 if above else -17),
                 textcoords="offset points",
                 ha="center",
                 color=TEXT_COLOR,
@@ -102,7 +125,9 @@ def _draw_elevation_diagram(
     f_mhz = mean_f_hz(measurements) / 1e6
     fig, ax = _create_figure(
         title=f"{ANTENNENDATEN.selection_name}, {measurements[0].band}, "
-        f"{f_mhz:.2f} MHz, " + ", ".join(SELECTION.values()),
+        f"{f_mhz:.2f} MHz, "
+        + ", ".join(SELECTION.values())
+        + f"\nBoden angepasst: {measurements[0].soil.label}",
         xlabel="Höhe elevation_m: Zentrum Loop über Boden (m)",
         ylabel=ylabel,
     )
@@ -120,20 +145,22 @@ def _draw_elevation_diagram(
             )
     _label_values(ax, measured)
     ax.set_xlim(0, x_max_m)
-    ax.set_ylim(0, max(max(c.y) for c in measured + calculated) * 1.4)
+    ax.set_ylim(0, max(max(c.y) for c in measured + calculated) * 1.6)
     ax.legend(loc="upper left", ncols=2, frameon=False)
     return _save(fig, filename)
 
 
 def draw_rt_diagram(band: str, measurements: list[Measurement]) -> str:
-    """R_T, R_R and R_Loss, with the extrapolation to the loss of the antenna alone."""
+    """Model R_T = R_ant + R_E + R_R, compared with the measured R_T."""
     elevations_m = [m.elevation_m for m in measurements]
-    x_max_m = RT_DIAGRAM_MAX_M
     f_hz = mean_f_hz(measurements)
     rr_mohm = sum(m.calc.RR_Ohm for m in measurements) / len(measurements) * 1e3
-    r_antenna_ohm, k = fit_rloss(measurements)
-    fit_m = np.linspace(elevations_m[0], x_max_m, 100).tolist()
-    mirror_m = np.linspace(radiation_resistance.ELEVATION_MIN_M, x_max_m, 60).tolist()
+    rant_ohm = mean_rant_ohm(measurements)
+    h_m = np.linspace(
+        radiation_resistance.GROUND_ELEVATION_MIN_M, RT_DIAGRAM_MAX_M, 91
+    ).tolist()
+    soil = measurements[0].soil
+    grounds = [radiation_resistance.real_ground_ohm(f_hz, h, soil) for h in h_m]
     return _draw_elevation_diagram(
         measurements,
         ylabel="$R$ (mΩ)",
@@ -144,44 +171,51 @@ def draw_rt_diagram(band: str, measurements: list[Measurement]) -> str:
                 y=[m.calc.RT_Ohm * 1e3 for m in measurements],
                 color=MEASURED_COLOR,
                 label="$R_T$ (aus gemessener Bandbreite)",
+                linestyle="none",
             ),
             Curve(
                 x=elevations_m,
-                y=[m.rloss_mirror_ohm * 1e3 for m in measurements],
-                color=RLOSS_COLOR,
-                label="$R_{Loss}$ Spiegel = $R_T$ - $R_R$ Spiegel",
+                y=[m.rant_ohm * 1e3 for m in measurements],
+                color=RANT_COLOR,
+                label="$R_{ant}$ = $R_T$ - $R_E$ - $R_R$",
                 linestyle="none",
+                stack_labels=True,
             ),
         ],
         calculated=[
             Curve(
-                x=[0.0, x_max_m],
+                x=h_m,
+                y=[(rant_ohm + g.total_ohm) * 1e3 for g in grounds],
+                color=MEASURED_COLOR,
+                label="Modell $R_T$ = $R_{ant}$ + $R_E$ + $R_R$",
+            ),
+            Curve(
+                x=[0.0, RT_DIAGRAM_MAX_M],
+                y=[rant_ohm * 1e3, rant_ohm * 1e3],
+                color=RANT_COLOR,
+                label=f"$R_{{ant}}$ Mittelwert = {rant_ohm * 1e3:.3g} mΩ",
+            ),
+            Curve(
+                x=h_m,
+                y=[g.environment_ohm * 1e3 for g in grounds],
+                color=GROUND_COLOR,
+                label="$R_E$ Umgebung, Boden angepasst",
+            ),
+            Curve(
+                x=h_m,
+                y=[g.radiated_ohm * 1e3 for g in grounds],
+                color=RR_COLOR,
+                label="$R_R$ Strahlung, Boden angepasst",
+            ),
+            Curve(
+                x=[0.0, RT_DIAGRAM_MAX_M],
                 y=[rr_mohm, rr_mohm],
                 color=RR_COLOR,
-                label=f"$R_R$ Freiraum = {rr_mohm:.3g} mΩ (gerechnet)",
-            ),
-            Curve(
-                x=mirror_m,
-                y=[radiation_resistance.rr_ohm(f_hz, h_m) * 1e3 for h_m in mirror_m],
-                color=MIRROR_COLOR,
-                label="$R_R$ Spiegel (gerechnet)",
-            ),
-            Curve(
-                x=fit_m,
-                y=[(r_antenna_ohm + k / h_m**3) * 1e3 for h_m in fit_m],
-                color=RLOSS_COLOR,
-                label="Fit $R_{Loss}$ = $R_{Antenne}$ + k / h³",
-                linestyle="--",
-            ),
-            Curve(
-                x=[0.0, x_max_m],
-                y=[r_antenna_ohm * 1e3, r_antenna_ohm * 1e3],
-                color=RLOSS_COLOR,
-                label=f"$R_{{Antenne}}$ = {r_antenna_ohm * 1e3:.3g} mΩ (h → ∞)",
+                label=f"$R_R$ Freiraum = {rr_mohm:.3g} mΩ",
                 linestyle=":",
             ),
         ],
-        x_max_m=x_max_m,
+        x_max_m=RT_DIAGRAM_MAX_M,
     )
 
 
@@ -189,20 +223,29 @@ def draw_eta_diagram(band: str, measurements: list[Measurement]) -> str:
     elevations_m = [m.elevation_m for m in measurements]
     return _draw_elevation_diagram(
         measurements,
-        ylabel=r"Efficiency $\eta$ (%)",
+        ylabel=r"Efficiency $\eta$ im Freiraum (%)",
         filename=f"eta_elevation_{band}.svg",
         measured=[
             Curve(
                 x=elevations_m,
                 y=[m.calc.eta * 100 for m in measurements],
                 color=MEASURED_COLOR,
-                label=r"$\eta$ mit $R_R$ Freiraum",
+                label=r"$\eta$ ohne Korrektur des Bodens",
+                stack_labels=True,
             ),
             Curve(
                 x=elevations_m,
                 y=[m.eta_mirror * 100 for m in measurements],
                 color=MIRROR_COLOR,
-                label=r"$\eta$ mit $R_R$ Spiegel",
+                label=r"$\eta$ Boden korrigiert: Spiegel",
+                stack_labels=True,
+            ),
+            Curve(
+                x=elevations_m,
+                y=[m.eta_ground * 100 for m in measurements],
+                color=GROUND_COLOR,
+                label=r"$\eta$ Boden korrigiert: Boden angepasst",
+                stack_labels=True,
             ),
         ],
         calculated=[],
@@ -211,78 +254,77 @@ def draw_eta_diagram(band: str, measurements: list[Measurement]) -> str:
 
 
 def draw_rr_diagram(measurements: list[Measurement]) -> str:
-    """R_R above 100 % reflecting ground relative to free space, versus h / lambda."""
+    """R_R relative to free space, versus h / lambda.
+
+    R_E, the loss in the near field, is not included.
+
+    Color: band. Line style: 100 % reflecting ground or real ground.
+    """
     fig, ax = _create_figure(
-        title="$R_R$ über 100 % reflektierendem Boden, relativ zu Freiraum",
+        title="Strahlungswiderstand $R_R$ über Boden, relativ zu Freiraum",
         xlabel="Höhe: Zentrum Loop über Boden (λ)",
         ylabel="$R_R$ / $R_R$ Freiraum (%)",
     )
-    ax.axhline(
-        100,
-        color=TEXT_COLOR_SECONDARY,
-        linewidth=1.1,
-        linestyle="--",
-        label="Freiraum = 100 %",
-    )
-    # The curve of the small loop is the same for every frequency.
-    f_any_hz = 1e6
-    h_lambda = np.linspace(0.005, RR_DIAGRAM_MAX_LAMBDA, 400)
-    ax.plot(
-        h_lambda,
-        [
-            100
-            * radiation_resistance.rr_factor_small_loop(
-                h * C_LIGHT_MS / f_any_hz, f_any_hz
-            )
-            for h in h_lambda
-        ],
-        color=TEXT_COLOR,
-        linewidth=2,
-        linestyle=":",
-        label="sehr kleine Loop (jede Frequenz)",
-    )
-
     for (band, band_measurements), color in zip(
         group_by_band(measurements).items(), BAND_COLORS, strict=True
     ):
         f_hz = mean_f_hz(band_measurements)
+        soil = band_measurements[0].soil
         lambda_m = C_LIGHT_MS / f_hz
         free_ohm = radiation_resistance.rr_ohm(f_hz)
+        h_max_m = RR_DIAGRAM_MAX_LAMBDA * lambda_m
+
         h_m = np.linspace(
-            radiation_resistance.ELEVATION_MIN_M, RR_DIAGRAM_MAX_LAMBDA * lambda_m, 150
+            radiation_resistance.ELEVATION_MIN_M, h_max_m, RR_DIAGRAM_POINTS
         )
+        mirror_ohm = [radiation_resistance.rr_ohm(f_hz, h) for h in h_m]
         ax.plot(
             h_m / lambda_m,
-            [100 * radiation_resistance.rr_ohm(f_hz, h) / free_ohm for h in h_m],
+            100 * np.array(mirror_ohm) / free_ohm,
             color=color,
             linewidth=2,
-            label=f"diese Loop, {band}, {f_hz / 1e6:.2f} MHz",
+            label=f"{band}, Boden {soil.label}",
         )
-        elevations_m = [m.elevation_m for m in band_measurements]
+
+        h_m = np.linspace(
+            radiation_resistance.GROUND_ELEVATION_MIN_M, h_max_m, RR_DIAGRAM_POINTS
+        )
+        ground_ohm = [
+            radiation_resistance.real_ground_ohm(f_hz, h, soil).radiated_ohm
+            for h in h_m
+        ]
         ax.plot(
-            [h / lambda_m for h in elevations_m],
-            [
-                100 * radiation_resistance.rr_ohm(f_hz, h) / free_ohm
-                for h in elevations_m
-            ],
-            "o",
-            markersize=8,
-            markeredgecolor="white",
+            h_m / lambda_m,
+            100 * np.array(ground_ohm) / free_ohm,
             color=color,
+            linewidth=2,
+            linestyle="--",
         )
-    # Legend entry for the points of all bands
-    ax.plot(
-        [],
-        [],
-        "o",
-        markersize=8,
-        color=TEXT_COLOR_SECONDARY,
-        label="Höhen der Messungen",
+
+    # Legend entries for the line styles
+    for linestyle, label in (
+        ("-", "Spiegel 100 %"),
+        ("--", "Boden angepasst"),
+    ):
+        ax.plot(
+            [],
+            [],
+            color=TEXT_COLOR_SECONDARY,
+            linewidth=2,
+            linestyle=linestyle,
+            label=label,
+        )
+    ax.axhline(
+        100,
+        color="#b0b0b0",
+        linewidth=4,
+        zorder=1,  # behind the curves
+        label="Freiraum",
     )
 
     ax.set_xlim(0, RR_DIAGRAM_MAX_LAMBDA)
-    ax.set_ylim(0, 210)
+    ax.set_ylim(0, 250)
     ax.set_xticks(np.arange(0, RR_DIAGRAM_MAX_LAMBDA + 0.01, 0.25))
-    ax.set_yticks(range(0, 201, 25))
-    ax.legend(loc="upper right", frameon=False)
+    ax.set_yticks(range(0, 251, 50))
+    ax.legend(loc="upper right", ncols=2, frameon=False)
     return _save(fig, "RR_mirror_lambda.svg")

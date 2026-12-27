@@ -1,7 +1,8 @@
 """Generate results.html and its diagrams. Start it directly (VSCode: ▶).
 
 Per band: R_T and eta versus elevation_m, and the efficiency table.
-R_R is given in free space and above 100 % reflecting ground (radiation_resistance.py).
+R_R is given in free space and above 100 % reflecting
+and above real ground (radiation_resistance.py).
 
 Uses the fitted values in s1p_results: run run_build_this.py first if the
 .s1p files have changed.
@@ -16,11 +17,14 @@ from pathlib import Path
 import jinja2
 
 from antennen.decagon.antennendaten import ANTENNENDATEN
-from antennen.decagon.peter_results import diagrams
+from antennen.decagon.peter_results import diagrams, proposals, radiation_resistance
 from antennen.decagon.peter_results.measurements import (
     Measurement,
     SELECTION,
+    SOIL_FIT_MAX,
     group_by_band,
+    mean_rant_ohm,
+    rant_deviation_rms,
     read_compare_orientation,
     read_selection,
 )
@@ -50,8 +54,9 @@ class Section:
     table: EfficiencyTable
 
 
-def _mirror_rows(measurements: list[Measurement]) -> list[EfficiencyRow]:
-    """Additional table rows: R_R above 100 % reflecting ground."""
+def _ground_rows(measurements: list[Measurement]) -> list[EfficiencyRow]:
+    """Additional table rows: R_R above 100 % reflecting ground and above real ground."""
+    soil = measurements[0].soil.label
     rows = [
         (
             "<i>R</i><sub>R</sub> Spiegel",
@@ -72,9 +77,49 @@ def _mirror_rows(measurements: list[Measurement]) -> list[EfficiencyRow]:
         (
             "<b>Antenna efficiency <i>η</i> Spiegel</b>",
             "<b>%</b>",
-            "Total efficiency: (R_R Spiegel / R_T) * eta_SWR_ant.",
+            "Efficiency in free space: R_R / (R_R + R_Loss Spiegel) * eta_SWR_ant, R_R in free space.",
             [fmt_percent(m.eta_mirror * 100) for m in measurements],
             [m.eta_mirror > 1 for m in measurements],
+            "eff-row",
+        ),
+        (
+            "<i>R</i><sub>R</sub> Boden angepasst",
+            "Ohm",
+            f"Radiation resistance above real ground, {soil} (radiation_resistance.py).",
+            [fmt_r(m.ground.radiated_ohm) for m in measurements],
+            [False for _ in measurements],
+            "",
+        ),
+        (
+            "<i>R</i><sub>E</sub> Boden angepasst",
+            "Ohm",
+            f"Environment: loss in the ground, taken out of the near field, {soil} (radiation_resistance.py).",
+            [fmt_r(m.ground.environment_ohm) for m in measurements],
+            [False for _ in measurements],
+            "",
+        ),
+        (
+            "<i>R</i><sub>ant</sub> Boden angepasst",
+            "Ohm",
+            "Loss of the antenna alone: R_ant = R_L + R_C = R_T - R_R - R_E.",
+            [fmt_r(m.rant_ohm) for m in measurements],
+            [m.rant_ohm < 0 for m in measurements],
+            "",
+        ),
+        (
+            "<i>R</i><sub>Loss</sub> Boden angepasst",
+            "Ohm",
+            "Loss resistance: R_Loss = R_L + R_C + R_E = R_T - R_R.",
+            [fmt_r(m.rloss_ground_ohm) for m in measurements],
+            [m.rloss_ground_ohm < 0 for m in measurements],
+            "",
+        ),
+        (
+            "<b>Antenna efficiency <i>η</i> Boden angepasst</b>",
+            "<b>%</b>",
+            "Efficiency in free space: R_R / (R_R + R_ant) * eta_SWR_ant, R_R in free space.",
+            [fmt_percent(m.eta_ground * 100) for m in measurements],
+            [m.eta_ground > 1 for m in measurements],
             "eff-row",
         ),
     ]
@@ -123,7 +168,7 @@ def build_table(measurements: list[Measurement]) -> EfficiencyTable:
     )
     # Insert below the efficiency
     index = next(i for i, row in enumerate(table.rows) if row.css_class == "eff-row")
-    table.rows[index + 1 : index + 1] = _mirror_rows(measurements)
+    table.rows[index + 1 : index + 1] = _ground_rows(measurements)
     return table
 
 
@@ -143,8 +188,8 @@ def build_band_section(band: str, measurements: list[Measurement]) -> Section:
     )
 
 
-def build_orientation_section() -> Section:
-    measurements = read_compare_orientation()
+def build_orientation_section(soil: radiation_resistance.Soil) -> Section:
+    measurements = read_compare_orientation(soil)
     orientations = [str(m.info["orientation"]) for m in measurements]
     band = measurements[0].band
     return Section(
@@ -160,13 +205,44 @@ def build_orientation_section() -> Section:
     )
 
 
+@dataclasses.dataclass(frozen=True)
+class SoilRow:
+    """Result of fit_soil for one band"""
+
+    band: str
+    sigma_ms_m: str
+    epsilon_r: str
+    rant_mohm: str
+    rant_mean_mohm: str
+    deviation_percent: str
+    eta_percent: str
+
+
+def build_soil_row(band: str, measurements: list[Measurement]) -> SoilRow:
+    soil = measurements[0].soil
+    rant_ohm = mean_rant_ohm(measurements)
+    rr_ohm = sum(m.calc.RR_Ohm for m in measurements) / len(measurements)
+    at_limit = soil.epsilon_r > 0.99 * SOIL_FIT_MAX.epsilon_r
+    return SoilRow(
+        band=band,
+        sigma_ms_m=f"{soil.sigma_s_m * 1e3:.2g}",
+        epsilon_r=f"{soil.epsilon_r:.2g}" + (" (Grenze)" if at_limit else ""),
+        rant_mohm=" / ".join(f"{m.rant_ohm * 1e3:.3g}" for m in measurements),
+        rant_mean_mohm=f"{rant_ohm * 1e3:.3g}",
+        deviation_percent=f"{rant_deviation_rms(measurements) * 100:.1f}",
+        eta_percent=f"{100 * rr_ohm / (rr_ohm + rant_ohm):.3g}",
+    )
+
+
 def main() -> None:
     measurements = read_selection()
     assert measurements, f"keine Messungen mit {SELECTION}"
 
-    orientation_section = build_orientation_section()
+    by_band = group_by_band(measurements)
+    orientation_band = read_compare_orientation(radiation_resistance.SOIL)[0].band
+    orientation_section = build_orientation_section(by_band[orientation_band][0].soil)
     sections = []
-    for band, band_measurements in group_by_band(measurements).items():
+    for band, band_measurements in by_band.items():
         sections.append(build_band_section(band, band_measurements))
         if band == orientation_section.band:
             sections.append(orientation_section)
@@ -180,7 +256,14 @@ def main() -> None:
         title=f"{ANTENNENDATEN.antenna_label}: Einfluss der Höhe",
         css_rel=Path(os.path.relpath(css_path, DIRECTORY_RESULTS)).as_posix(),
         rr_svg=diagrams.draw_rr_diagram(measurements),
+        soil_label=radiation_resistance.SOIL.label,
+        soil_rows=[build_soil_row(band, ms) for band, ms in by_band.items()],
         sections=sections,
+        proposal_heights=[
+            (f"{h_m:.2f}", f"{proposals.loop_bottom_m(h_m):.2f}")
+            for h_m in proposals.ELEVATIONS_M
+        ],
+        proposals=proposals.build_proposals(),
     )
     filename = DIRECTORY_RESULTS / "results.html"
     filename.write_text(html, encoding="utf-8")

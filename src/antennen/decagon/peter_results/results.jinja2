@@ -36,7 +36,20 @@
 
 <h1>{{ title|e }}</h1>
 
-<h2>Strahlungswiderstand über 100 % reflektierendem Boden</h2>
+<h2>Modell</h2>
+<p>
+<b><i>R</i><sub>T</sub> = <i>R</i><sub>Loss</sub> + <i>R</i><sub>R</sub></b><br>
+<b><i>R</i><sub>Loss</sub> = <i>R</i><sub>L</sub> + <i>R</i><sub>C</sub> + <i>R</i><sub>E</sub> = <i>R</i><sub>ant</sub> + <i>R</i><sub>E</sub></b><br>
+<b><i>R</i><sub>ant</sub> = <i>R</i><sub>L</sub> + <i>R</i><sub>C</sub></b>
+</p>
+<ul>
+    <li><i>R</i><sub>T</sub>: gesamter Widerstand, aus der gemessenen Bandbreite.</li>
+    <li><i>R</i><sub>ant</sub>: Verlust in der Antenne alleine, im Leiter (<i>R</i><sub>L</sub>) und im Kondensator (<i>R</i><sub>C</sub>). Die Messung kann <i>R</i><sub>L</sub> und <i>R</i><sub>C</sub> nicht trennen. Hängt nicht von der Höhe ab, wenn die Annahme für den Boden stimmt.</li>
+    <li><i>R</i><sub>E</sub>: Umgebung, was der Boden der Loop im Nahfeld entzieht. Geht in grosser Höhe gegen 0. Beim Spiegel immer 0.</li>
+    <li><i>R</i><sub>R</sub>: Strahlung, was die Loop als Welle abstrahlt, inklusive Wirkung der Reflexion am Boden. In grosser Höhe gleich wie im Freiraum. Dass der Boden später einen Teil der Welle nach unten absorbiert, gehört zur Ausbreitung und ist hier nicht abgezogen.</li>
+</ul>
+
+<h2>Strahlungswiderstand über Boden, verglichen mit dem Freiraum</h2>
 <p>
     <a href="{{ rr_svg|e }}"><img class="eta-picture" src="{{ rr_svg|e }}" alt="{{ rr_svg|e }}"></a>
 </p>
@@ -45,7 +58,9 @@
 Höhe (elevation_m): Zentrum der Loop über Boden.<br>
 Freiraum: <i>R</i><sub>R</sub> ohne Einfluss des Bodens.<br>
 Spiegel: <i>R</i><sub>R</sub> über ebenem, 100 % reflektierendem Boden, gerechnet mit radiation_resistance.py. Echter Boden reflektiert weniger.<br>
-<i>R</i><sub>Antenne</sub>: Verlustwiderstand der Antenne alleine, ohne Boden. Extrapolation von <i>R</i><sub>Loss</sub> Spiegel auf unendliche Höhe mit dem Fit <i>R</i><sub>Loss</sub> = <i>R</i><sub>Antenne</sub> + k / h³. Der Exponent 3 ist empirisch.
+Boden angepasst: ebener, homogener Boden. Leitfähigkeit σ und εr sind pro Band so gefittet, dass <i>R</i><sub>ant</sub> möglichst wenig von der Höhe abhängt, siehe <a href="#boden">Boden pro Band</a>. <i>R</i><sub>R</sub> und <i>R</i><sub>E</sub> sind damit gerechnet.<br>
+<i>η</i>: immer der Wirkungsgrad der Antenne im Freiraum, <i>η</i> = <i>R</i><sub>R</sub> / (<i>R</i><sub>R</sub> + <i>R</i><sub>ant</sub>) · <i>η</i><sub>SWR</sub> mit <i>R</i><sub>R</sub> Freiraum. Spiegel und Boden angepasst unterscheiden sich nur darin, wie <i>R</i><sub>ant</sub> aus der Messung bestimmt wird.<br>
+<i>R</i><sub>ant</sub> Mittelwert: Mittelwert über alle Höhen eines Bands. Der Abstand der gemessenen <i>R</i><sub>T</sub> zur Kurve «Modell» zeigt, wie gut das Modell passt.
 </p>
 
 {% for section in sections %}
@@ -60,6 +75,104 @@ Spiegel: <i>R</i><sub>R</sub> über ebenem, 100 % reflektierendem Boden, gerechn
 {% endfor %}
 {{ efficiency_table(section) }}
 {% endfor %}
+
+<hr>
+<h2 id="boden">Boden pro Band</h2>
+<p>
+Leitfähigkeit σ und εr werden für jedes Band einzeln so angepasst, dass <i>R</i><sub>ant</sub> möglichst wenig von der Höhe abhängt.
+</p>
+<table class="compact">
+    <tbody>
+        <tr class="band-row"><td>Band</td><td>σ (mS/m)</td><td>εr</td><td><i>R</i><sub>ant</sub> (mΩ), tiefste → höchste Position</td><td><i>R</i><sub>ant</sub> Mittelwert (mΩ)</td><td>Abweichung (rms, in % von <i>R</i><sub>T</sub>)</td><td><i>η</i> im Freiraum, ohne SWR (%)</td></tr>
+        {% for row in soil_rows %}
+        <tr><td>{{ row.band|e }}</td><td class="val">{{ row.sigma_ms_m }}</td><td class="val">{{ row.epsilon_r }}</td><td class="val">{{ row.rant_mohm }}</td><td class="val">{{ row.rant_mean_mohm }}</td><td class="val">{{ row.deviation_percent }}</td><td class="val">{{ row.eta_percent }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<ul>
+    <li>σ und εr sind Rechengrössen und keine gemessenen Bodenwerte. In Wirklichkeit ist es derselbe Boden, σ und εr hängen nur leicht von der Frequenz ab. Unterscheiden sich die Bänder stark, gleicht der Fit etwas anderes aus, zum Beispiel das Haus oder Schichten im Boden.</li>
+    <li>Pro Band werden drei Grössen (σ, εr, <i>R</i><sub>ant</sub>) aus wenigen Höhen bestimmt. Eine kleine Abweichung ist deshalb kein Beweis für das Modell.</li>
+    <li>«Grenze»: εr = 81 entspricht Wasser, höher sucht der Fit nicht.</li>
+</ul>
+
+<hr>
+<h2>Vorschläge für weitere Messungen</h2>
+<p>
+Ziel: <i>R</i><sub>ant</sub> der Antenne pro Band genauer bestimmen und die Annahme für den Boden prüfen. Für alle Bänder die gleichen Höhen verwenden, dann lassen sie sich direkt vergleichen. Der Boden ist an jedem Messtag anders: alle Höhen neu messen, nicht mit den Messungen vom 24.12.2026 mischen.
+</p>
+
+<h3>Höhen und Bänder</h3>
+<table class="compact">
+    <tbody>
+        <tr class="band-row">
+            <td>elevation_m: Zentrum der Loop über Boden</td>
+            <td>Priorität</td>
+            <td class="unit">m</td>
+            {% for center, bottom in proposal_heights %}
+            <td class="val">{{ center }}</td>
+            {% endfor %}
+        </tr>
+        <tr class="band-row">
+            <td>Unterkante der Loop über Boden</td>
+            <td></td>
+            <td class="unit">m</td>
+            {% for center, bottom in proposal_heights %}
+            <td class="val">{{ bottom }}</td>
+            {% endfor %}
+        </tr>
+        {% for row in proposals %}
+        <tr>
+            <td>{{ row.band|e }}, {{ row.f_mhz }} MHz</td>
+            <td class="val">{{ row.priority }}</td>
+            <td class="unit">mΩ</td>
+            {% for value in row.ground_mohm %}
+            <td class="val">{{ value }}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<p>
+Zahl: gerechneter Beitrag des Standorts <i>R</i><sub>R</sub> + <i>R</i><sub>E</sub> über feuchtem Boden mit {{ soil_label|e }} (Annahme, nicht gefittet). Erwartet wird <i>R</i><sub>T</sub> = <i>R</i><sub>ant</sub> + diese Zahl.
+</p>
+
+<h3>Priorität 1: 40m, 20m und 10m, alle Höhen</h3>
+<ul>
+    <li><b>40m:</b> Bei 1.0 m zeigt sich der Boden am deutlichsten. Das Modell rechnet dort für mittleren Boden (5 mS/m, εr = 13) rund 13 mΩ, für feuchten Boden (30 mS/m, εr = 20) rund 22 mΩ. Damit lässt sich die Annahme für den Boden prüfen. Ab 3 m hat der Boden kaum mehr Einfluss, diese Höhen liefern <i>R</i><sub>ant</sub>.</li>
+    <li><b>20m:</b> <i>R</i><sub>ant</sub> sollte bei allen Höhen gleich sein. Bleibt ein Gang mit der Höhe, kommt er vermutlich von der Umgebung oder vom Boden, der nicht zum Modell passt.</li>
+    <li><b>10m:</b> <i>R</i><sub>T</sub> hat ein Minimum bei etwa 2.5 m und ein Maximum bei etwa 5.5 m. Die fünf Höhen decken beides ab und prüfen damit das Modell.</li>
+</ul>
+
+<h3>Aufbau für 1.0 m</h3>
+<ul>
+    <li>Der Mast lässt minimal 2.1 m zu, für 1.0 m braucht es eine eigene Halterung. Die Unterkante der Loop liegt dann 0.60 m über Boden.</li>
+    <li>Halterung trocken und ohne Metall. Sonst alles wie am Mast: gleicher Ort, gleiche Ausrichtung, gleiche Lage des Kondensators, Kabel gleich geführt.</li>
+    <li>Die Höhe auf 1 cm genau messen: auf 40m ändern 5 cm das Resultat um rund 2 mΩ. Der Boden unter der Loop soll eben sein.</li>
+    <li>Einfluss der Halterung prüfen: gleiches Material zusätzlich neben die Loop stellen. Die Bandbreite soll sich nicht ändern.</li>
+</ul>
+
+<h3>Priorität 2: 30m und 15m, alle Höhen</h3>
+<ul>
+    <li><b>30m und 15m</b> schliessen die Lücken zwischen 40m, 20m und 10m. <i>R</i><sub>ant</sub> sollte gleichmässig mit der Frequenz ansteigen, ein Ausreisser fällt so auf.</li>
+    <li>17m und 12m bringen danach nur noch wenig Neues.</li>
+</ul>
+
+<h3>Priorität 3: Einfluss der Umgebung</h3>
+<ul>
+    <li><b>Ausrichtung zum Haus:</b> par_haus und senkr_haus auf 20m und 10m, je bei 2.1 m und 5.75 m.</li>
+    <li><b>Anderer Ort:</b> eine Höhenreihe auf 20m, möglichst weit weg von Haus und Metall. Verschwindet dort der Gang von <i>R</i><sub>ant</sub> mit der Höhe, war es die Umgebung.</li>
+    <li><b>Höher als 5.75 m:</b> falls möglich 8 bis 10 m auf 20m. Bei rund 9.5 m ist <i>R</i><sub>R</sub> + <i>R</i><sub>E</sub> etwa gleich gross wie <i>R</i><sub>R</sub> im Freiraum. Auf 10m ist das schon bei etwa 4.4 m der Fall.</li>
+</ul>
+
+<h3>Ablauf</h3>
+<ul>
+    <li>Pro Band einmal abstimmen und dann nur die Höhe ändern, den Kondensator nicht mehr berühren. Das gilt auch beim Wechsel vom Mast auf die Halterung für 1.0 m.</li>
+    <li>Die erste Höhe am Schluss wiederholen: zeigt Drift durch Temperatur oder Feuchtigkeit.</li>
+    <li>Pro Höhe drei Sweeps, dazwischen die Loop kurz bewegen und wieder einhängen.</li>
+    <li>Speisekabel immer gleich führen, mit Mantelwellensperre direkt an der Loop. Personen halten mehrere Meter Abstand.</li>
+    <li>Höhe bis zur Unterkante der Loop auf 2 cm genau messen, bei 1.0 m auf 1 cm.</li>
+    <li>Alle Höhen und Bänder möglichst am gleichen Tag messen und notieren: Bodenfeuchtigkeit, Temperatur, Regen in den Tagen davor.</li>
+</ul>
 
 </body>
 </html>
