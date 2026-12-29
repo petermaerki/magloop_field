@@ -450,6 +450,10 @@ def write_antenna_html(entry: AntennaPlusDirectory) -> None:
     if environment_html_block.strip():
         environment_section_html = f"<h2>Environment</h2>\n{environment_html_block}"
 
+    uncertainty_html = (
+        DIRECTORY_SRC / "shared" / "uncertainty" / "uncertainty.html"
+    ).read_text(encoding="utf-8")
+
     vna_calibration_mode = ""
     vna_calibration_href = ""
     if antenna is not None:
@@ -500,6 +504,7 @@ def write_antenna_html(entry: AntennaPlusDirectory) -> None:
         AUTOR_STR=constants.AUTOR_STR,
         antenna_css_rel=antenna_css_rel,
         efficiency_table=efficiency_table,
+        uncertainty_html=uncertainty_html,
         build_details_section_html=build_details_section_html,
         measurement_section_html=measurement_section_html,
         environment_section_html=environment_section_html,
