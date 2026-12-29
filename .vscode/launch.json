@@ -38,6 +38,15 @@
             "command": "${workspaceFolder}/run_build_all.sh"
         },
         {
+            "name": "http.server 8000",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "http.server",
+            "args": ["8000", "--bind", "127.0.0.1"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
             "name": "debug_loop_directories",
             "type": "debugpy",
             "request": "launch",

@@ -4,21 +4,27 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Magnetic Loop Antenna MFJ 1786 draft HB9JNM - antenna</title>
+    <title>Magnetic Loop Antenna MFJ 1786_ind_mod HB9JNM - antenna</title>
     <link rel="stylesheet" href="../../../static/css/style_antenna.css">
-    <meta name="keywords" content="Magnetic,Loop, Antenna, HB9ISP, Efficiency,MFJ, 1786 draft, HB9JNM">
+    <meta name="keywords" content="Magnetic,Loop, Antenna, HB9ISP, Efficiency,MFJ, 1786_ind_mod, HB9JNM">
 </head>
 <body>
 
-<h1>Magnetic Loop Antenna MFJ 1786 draft HB9JNM</h1>
-
+<h1>Magnetic Loop Antenna MFJ 1786_ind_mod HB9JNM</h1>
 
 
 <p>
-Info: Commercial loop MFJ-1786 Super Hi-Q, 10 MHz to 30 MHz, remote tuning.<br>
+    <a href="images/20261228_123812071_overview_mod.jpg"><img class="overview-antenna-picture" src="images/20261228_123812071_overview_mod.jpg"></a>
+</p>
+
+
+<p>
+Info: Commercial loop MFJ-1786 Super Hi-Q, modified: original capacitor replaced with a smaller one.<br>
 Conductor: Round aluminum pipe, welded joints.<br>
-Capacitor: Variable capacitor, welded construction.<br>
-Environment: todo<br>
+Capacitor: Variable air capacitor, not original.<br>
+Environment: Indoor, on a tripod in the corner of a room. Loop center 1.6 m above the floor.<br>
+
+Thanks: Many thanks to Hans for the pleasant conversations and the cauliflower soup.<br>
 
 </p>
 
@@ -45,7 +51,7 @@ Environment: todo<br>
                 <td title="Center frequency of the considered band.">Frequency <i>f</i></td>
                 <td class="unit">MHz</td>
                 
-                    <td class="val" title="s1p model fit: 20261123_1730_pcb_jana_14p1MHz.s1p">14.098</td>
+                    <td class="val" title="s1p model fit: 20261228_1347_zoom_14p1MHz_mfj_1786_in.s1p">14.081</td>
                 
             </tr>
         
@@ -53,7 +59,7 @@ Environment: todo<br>
                 <td title="C/λ = π·D·f/c — Loop circumference relative to wavelength. &lt; 0.1: electrically small, calculations reliable. 0.1–0.3: increasing deviation. &gt; 0.3: small-loop approximation questionable.">C/λ</td>
                 <td class="unit">1</td>
                 
-                    <td class="val" title="Computed: C/λ = π·D·f/c">0.14</td>
+                    <td class="val" title="Computed: C/λ = π·D·f/c">0.13</td>
                 
             </tr>
         
@@ -61,7 +67,7 @@ Environment: todo<br>
                 <td title="Qualitative accuracy of the small-loop approximation based on C/λ.">Calculation accuracy</td>
                 <td class="unit"></td>
                 
-                    <td class="val clambda-0p1" title="C/λ = 0.1350 (0.1–0.2): minor deviations from small-loop model expected.">moderate</td>
+                    <td class="val clambda-0p1" title="C/λ = 0.1306 (0.1–0.2): minor deviations from small-loop model expected.">moderate</td>
                 
             </tr>
         
@@ -69,7 +75,7 @@ Environment: todo<br>
                 <td title="Intrinsic bandwidth of the resonant circuit, often similar to the bandwidth at SWR 2.62.">Intrinsic bandwidth <i>B</i><sub>int</sub></td>
                 <td class="unit">kHz</td>
                 
-                    <td class="val" title="s1p model fit: 20261123_1730_pcb_jana_14p1MHz.s1p">40.1</td>
+                    <td class="val" title="s1p model fit: 20261228_1347_zoom_14p1MHz_mfj_1786_in.s1p">51.1</td>
                 
             </tr>
         
@@ -85,7 +91,7 @@ Environment: todo<br>
                 <td title="Equivalent diameter of the loop.">Loop diameter <i>D</i></td>
                 <td class="unit">m</td>
                 
-                    <td class="val merged" title="MFJ manual: 36 inches in diameter">0.914</td>
+                    <td class="val merged" title="measured by Peter at the outdoor MFJ-1786, tube centre to tube centre (MFJ manual: 36 inches in diameter, probably outer diameter)">0.885</td>
                 
             </tr>
         
@@ -93,7 +99,7 @@ Environment: todo<br>
                 <td title="Equivalent conductor diameter of the loop.">Conductor diameter <i>d</i></td>
                 <td class="unit">m</td>
                 
-                    <td class="val merged" title="todo: placeholder, measure">0.027</td>
+                    <td class="val merged" title="MFJ product page: 1.050 inch diameter round radiator">0.027</td>
                 
             </tr>
         
@@ -109,7 +115,7 @@ Environment: todo<br>
                 <td title="Calculated inductance of the loop.">Inductance <i>L</i></td>
                 <td class="unit">H</td>
                 
-                    <td class="val merged" title="Computed from geometry and measurement data.">2.07e-06</td>
+                    <td class="val merged" title="Computed from geometry and measurement data.">1.99e-06</td>
                 
             </tr>
         
@@ -117,7 +123,7 @@ Environment: todo<br>
                 <td title="Required resonance capacitance at the band frequency.">Capacitance <i>C</i></td>
                 <td class="unit">pF</td>
                 
-                    <td class="val" title="Computed from geometry and measurement data.">61.6</td>
+                    <td class="val" title="Computed from geometry and measurement data.">64.2</td>
                 
             </tr>
         
@@ -125,7 +131,7 @@ Environment: todo<br>
                 <td title="Unloaded Q factor, estimated from f / bandwidth.">Unloaded Q<sub>0</sub></td>
                 <td class="unit">1</td>
                 
-                    <td class="val" title="Computed from geometry and measurement data.">352</td>
+                    <td class="val" title="Computed from geometry and measurement data.">275</td>
                 
             </tr>
         
@@ -133,7 +139,7 @@ Environment: todo<br>
                 <td title="Total damping resistance of the resonant circuit.">Damping resistance <i>R</i><sub>T</sub></td>
                 <td class="unit">Ohm</td>
                 
-                    <td class="val" title="Computed from geometry and measurement data.">0.521</td>
+                    <td class="val" title="Computed from geometry and measurement data.">0.640</td>
                 
             </tr>
         
@@ -141,7 +147,7 @@ Environment: todo<br>
                 <td title="Equivalent radiation resistance of the antenna.">Radiation resistance <i>R</i><sub>R</sub></td>
                 <td class="unit">Ohm</td>
                 
-                    <td class="val" title="Computed from geometry and measurement data.">0.0662</td>
+                    <td class="val" title="Computed from geometry and measurement data.">0.0579</td>
                 
             </tr>
         
@@ -149,7 +155,7 @@ Environment: todo<br>
                 <td title="Loss resistance: R_T - R_R.">Loss resistance <i>R</i><sub>Loss</sub></td>
                 <td class="unit">Ohm</td>
                 
-                    <td class="val" title="Computed from geometry and measurement data.">0.454</td>
+                    <td class="val" title="Computed from geometry and measurement data.">0.582</td>
                 
             </tr>
         
@@ -157,7 +163,7 @@ Environment: todo<br>
                 <td title="Power towards the antenna feed point&lt;br&gt;(forward power after cable losses; a portion may be reflected due to SWR mismatch).">Power to antenna <i>P</i><sub>fwd</sub></td>
                 <td class="unit">W</td>
                 
-                    <td class="val" title="MFJ manual: maximum 150 W">150</td>
+                    <td class="val" title="Hans transmits with up to 50 W (MFJ manual: maximum 150 W)">50</td>
                 
             </tr>
         
@@ -165,7 +171,7 @@ Environment: todo<br>
                 <td title="Minimales SWR am Antennenfusspunkt.">swr_min_ant</td>
                 <td class="unit">1</td>
                 
-                    <td class="val" title="s1p measurement: 20261123_1730_pcb_jana_14p1MHz.s1p">1.04</td>
+                    <td class="val" title="s1p measurement: 20261228_1347_zoom_14p1MHz_mfj_1786_in.s1p">1.29</td>
                 
             </tr>
         
@@ -173,7 +179,7 @@ Environment: todo<br>
                 <td title="Mismatch efficiency from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">eta<sub>SWR_ant</sub></td>
                 <td class="unit">%</td>
                 
-                    <td class="val" title="[20261123_1730_pcb_jana_14p1MHz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">100.0</td>
+                    <td class="val" title="[20261228_1347_zoom_14p1MHz_mfj_1786_in_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">98.4</td>
                 
             </tr>
         
@@ -181,7 +187,7 @@ Environment: todo<br>
                 <td title="Power in antenna load: P_load = P_fwd * eta_SWR_ant.">Power antenna load <i>P</i><sub>load</sub></td>
                 <td class="unit">W</td>
                 
-                    <td class="val" title="[20261123_1730_pcb_jana_14p1MHz_VALUES.py] Computed from P_fwd and swr_min.">150</td>
+                    <td class="val" title="[20261228_1347_zoom_14p1MHz_mfj_1786_in_VALUES.py] Computed from P_fwd and swr_min.">49</td>
                 
             </tr>
         
@@ -189,7 +195,7 @@ Environment: todo<br>
                 <td title="Total efficiency: (R_R / R_T) * eta_SWR_ant."><b>Antenna efficiency <i>η</i></b></td>
                 <td class="unit"><b>%</b></td>
                 
-                    <td class="val" title="Computed from geometry and measurement data.">12.7</td>
+                    <td class="val" title="Computed from geometry and measurement data.">8.91</td>
                 
             </tr>
         
@@ -197,7 +203,7 @@ Environment: todo<br>
                 <td title="Loop current at the reference power.">Loop current <i>I</i> rms</td>
                 <td class="unit">A</td>
                 
-                    <td class="val" title="Computed from geometry and measurement data.">16.97</td>
+                    <td class="val" title="Computed from geometry and measurement data.">8.77</td>
                 
             </tr>
         
@@ -205,7 +211,7 @@ Environment: todo<br>
                 <td title="Voltage across the loop at resonance.">Loop voltage <i>U</i><sub>loop</sub> rms</td>
                 <td class="unit">V</td>
                 
-                    <td class="val" title="Computed from geometry and measurement data.">3109</td>
+                    <td class="val" title="Computed from geometry and measurement data.">1545</td>
                 
             </tr>
         
@@ -213,7 +219,7 @@ Environment: todo<br>
                 <td title="Magnetic dipole moment of the loop.">Magnetic dipole moment <i>m</i></td>
                 <td class="unit">A m²</td>
                 
-                    <td class="val" title="Computed from geometry and measurement data.">11.136</td>
+                    <td class="val" title="Computed from geometry and measurement data.">5.395</td>
                 
             </tr>
         
@@ -221,7 +227,7 @@ Environment: todo<br>
                 <td title="Direct link to calculator using the same parameters as this column.">Link to calculator</td>
                 <td class="unit"></td>
                 
-                    <td class="val" title="Open calculator with this band parameters."><a href="../../../index.html?D_m=0.914&amp;d_m=0.027&amp;n=1&amp;p_m=0.0&amp;f_Hz=14097762&amp;bw_Hz=40056&amp;Pfwd_W=150.0&amp;swr_min=1.0386" class="calculator-link">calculator</a></td>
+                    <td class="val" title="Open calculator with this band parameters."><a href="../../../index.html?D_m=0.885&amp;d_m=0.0267&amp;n=1&amp;p_m=0.0&amp;f_Hz=14081026&amp;bw_Hz=51140&amp;Pfwd_W=50.0&amp;swr_min=1.2886" class="calculator-link">calculator</a></td>
                 
             </tr>
         
@@ -229,20 +235,47 @@ Environment: todo<br>
 </table>
 
 
+<h2>Build Details</h2>
+<figure>
+	<a href="images/20261228_123820824.jpg"><img src="images/20261228_123820824.jpg"
+			style="max-width: 300px; width: 100%; height: auto;"></a>
+	<figcaption>Capacitor assembly, open without housing. Below the capacitor: the original MFJ motor for remote tuning.<br>
+		White cable: short piece of coaxial cable (about 0.3 m, probably RG59, about 20 pF), connected in parallel as an additional capacitor.</figcaption>
+</figure>
+<figure>
+	<a href="images/20261228_123828102.jpg"><img src="images/20261228_123828102.jpg"
+			style="max-width: 300px; width: 100%; height: auto;"></a>
+	<figcaption>Variable air capacitor with two sections on a common shaft, much smaller than the original MFJ capacitor.</figcaption>
+</figure>
+<figure>
+	<a href="images/20261228_123833213.jpg"><img src="images/20261228_123833213.jpg"
+			style="max-width: 300px; width: 100%; height: auto;"></a>
+	<figcaption>Coupling loop (black wire).</figcaption>
+</figure>
+
 
 <h2>Environment</h2>
-Todo.
+<figure>
+	<a href="images/20261228_123817296.jpg"><img src="images/20261228_123817296.jpg"
+			style="max-width: 300px; width: 100%; height: auto;"></a>
+	<figcaption>The antenna stands on a tripod in the corner of the room.</figcaption>
+</figure>
+<figure>
+	<a href="images/room_position.svg"><img src="images/room_position.svg"
+			style="max-width: 300px; width: 100%; height: auto;"></a>
+	<figcaption>Position of the antenna in the corner of the room. </figcaption>
+</figure>
 
 
 
 <h2>VNA measurements</h2>
-The antenna S11 parameters were measured with the todo. <br>
+The antenna S11 parameters were measured with the NanoVNA-H4 Lee. <br>
 The following values were derived from these measurements.<br>
 Details on the measurement method can be found <a href="http://www.positron.ch/rf/vna_to_measure_loop_antenna/pdf/measure_a_magnetic_loop.pdf">here</a>.<br>
 
 <p><a href="../../shared/vna_schematic/fusspunkt_vna.svg"><img class="vna-calibration-picture" src="../../shared/vna_schematic/fusspunkt_vna.svg" alt="VNA calibration: fusspunkt_vna.svg"></a><br>
 The calibration of the VNA was done at the antenna feed point: green line.<br>
-Common-mode choke at the antenna: <a href="http://www.positron.ch/rf/choke_simple">positron.ch/rf/choke_simple</a><br>Used cables: 80 cm RG400 (including the choke) and 10 m LMR195.<br>
+Used cable: about 10 m RG58, no common-mode choke.<br>
 The cable attenuation alpha and the cable delay tau in the following table should therefore be small.</p>
 
 <table class="compact">
@@ -263,16 +296,16 @@ The cable attenuation alpha and the cable delay tau in the following table shoul
     <tbody>
         
         <tr>
-            <td>20261123_1730_pcb_jana_14p1MHz_VALUES.py</td>
-            <td>14.098</td>
-            <td>40.1</td>
-            <td>0.019</td>
+            <td>20261228_1347_zoom_14p1MHz_mfj_1786_in_VALUES.py</td>
+            <td>14.081</td>
+            <td>51.1</td>
+            <td>0.015</td>
             
-            <td>15.82</td>
+            <td>9.54</td>
             
-            <td>1.04</td>
-            <td>1.04</td>
-            <td>1.000</td>
+            <td>1.29</td>
+            <td>1.29</td>
+            <td>0.984</td>
         </tr>
         
     </tbody>
@@ -294,21 +327,21 @@ The cable attenuation alpha and the cable delay tau in the following table shoul
     <tbody>
         
         <tr>
-            <td><h3>20261123_1730_pcb_jana_14p1MHz</h3><a href="s1p_results/20261123_1730_pcb_jana_14p1MHz_SMITH.svg"><img src="s1p_results/20261123_1730_pcb_jana_14p1MHz_SMITH.svg" alt="20261123_1730_pcb_jana_14p1MHz smith"></a></td>
-            <td><h3>20261123_1730_pcb_jana_14p1MHz</h3><a href="s1p_results/20261123_1730_pcb_jana_14p1MHz_SWR.svg"><img src="s1p_results/20261123_1730_pcb_jana_14p1MHz_SWR.svg" alt="20261123_1730_pcb_jana_14p1MHz swr"></a></td>
+            <td><h3>20261228_1347_zoom_14p1MHz_mfj_1786_in</h3><a href="s1p_results/20261228_1347_zoom_14p1MHz_mfj_1786_in_SMITH.svg"><img src="s1p_results/20261228_1347_zoom_14p1MHz_mfj_1786_in_SMITH.svg" alt="20261228_1347_zoom_14p1MHz_mfj_1786_in smith"></a></td>
+            <td><h3>20261228_1347_zoom_14p1MHz_mfj_1786_in</h3><a href="s1p_results/20261228_1347_zoom_14p1MHz_mfj_1786_in_SWR.svg"><img src="s1p_results/20261228_1347_zoom_14p1MHz_mfj_1786_in_SWR.svg" alt="20261228_1347_zoom_14p1MHz_mfj_1786_in swr"></a></td>
             <td class="values-cell">
-                <h3>20261123_1730_pcb_jana_14p1MHz</h3>
+                <h3>20261228_1347_zoom_14p1MHz_mfj_1786_in</h3>
                 <table class="chart-values">
                     <tbody>
-                        <tr><td>model_f0</td><td class="value">14.098</td><td class="unit">MHz</td></tr>
-                        <tr><td>model_Bint</td><td class="value">40.1</td><td class="unit">kHz</td></tr>
-                        <tr><td>model_alpha</td><td class="value">0.019</td><td class="unit">db</td></tr>
+                        <tr><td>model_f0</td><td class="value">14.081</td><td class="unit">MHz</td></tr>
+                        <tr><td>model_Bint</td><td class="value">51.1</td><td class="unit">kHz</td></tr>
+                        <tr><td>model_alpha</td><td class="value">0.015</td><td class="unit">db</td></tr>
                         
-                        <tr><td>model_tau</td><td class="value">15.82</td><td class="unit">ns</td></tr>
+                        <tr><td>model_tau</td><td class="value">9.54</td><td class="unit">ns</td></tr>
                         
-                        <tr><td>SWR_min_vna</td><td class="value">1.04</td><td class="unit"></td></tr>
-                        <tr><td>SWR_min_ant</td><td class="value">1.04</td><td class="unit"></td></tr>
-                        <tr><td>eta_SWR_ant</td><td class="value">1.000</td><td class="unit"></td></tr>
+                        <tr><td>SWR_min_vna</td><td class="value">1.29</td><td class="unit"></td></tr>
+                        <tr><td>SWR_min_ant</td><td class="value">1.29</td><td class="unit"></td></tr>
+                        <tr><td>eta_SWR_ant</td><td class="value">0.984</td><td class="unit"></td></tr>
                     </tbody>
                 </table>
             </td>
@@ -319,6 +352,10 @@ The cable attenuation alpha and the cable delay tau in the following table shoul
 
 
 
+
+<h2>Final Remarks</h2>
+<p>In this configuration, the antenna only works on the 20 m band.</p>
+<p>At 14 MHz, the losses are higher than those of the outdoor MFJ-1786. Possible causes are the building and the different capacitor with the coaxial cable.</p>
 
 <hr>
 <p>Overview of all Antennas with filter/selection: <a href="../../../index.html?page=compare">compare page</a><br>

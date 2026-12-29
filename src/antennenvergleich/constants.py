@@ -194,6 +194,26 @@ MAZZONI_BABY = SimpleNamespace(
     bandwidth_source_tooltip_str=_MAZZONI_BANDWIDTH_TOOLTIP_STR,
 )
 
+HB9JNM = SimpleNamespace(
+    info_thanks_str="Many thanks to Hans for the pleasant conversations and the cauliflower soup.",
+)
+
+MFJ_1786_HB9JNM = SimpleNamespace(
+    D_m=FloatText(
+        0.885,
+        "measured by Peter at the outdoor MFJ-1786, tube centre to tube centre (MFJ manual: 36 inches in diameter, probably outer diameter)",
+    ),
+    d_m=FloatText(0.0267, "MFJ product page: 1.050 inch diameter round radiator"),
+    n=IntText(1, ""),
+    p_m=FloatText(0.0, ""),
+    powerPfwd_W=FloatText(
+        50.0, "Hans transmits with up to 50 W (MFJ manual: maximum 150 W)"
+    ),
+    info_conductor_str="Round aluminum pipe, welded joints.",
+    vna_calibration=VnaCalibration.ANTENNA_FEED_POINT,
+    vna_device_str="NanoVNA-H4 Lee",
+)
+
 DK3SS = SimpleNamespace(
     d_m=FloatText(0.01, "qrz_com_db_DK3SS.pdf"),
     n=IntText(2, "Fotos und Text, 20260808b_email_*.md "),

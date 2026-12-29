@@ -4,21 +4,27 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Magnetic Loop Antenna Selfmade hans1 draft HB9JNM - antenna</title>
+    <title>Magnetic Loop Antenna Selfmade HW1 HB9JNM - antenna</title>
     <link rel="stylesheet" href="../../../static/css/style_antenna.css">
-    <meta name="keywords" content="Magnetic,Loop, Antenna, HB9ISP, Efficiency,Selfmade, hans1 draft, HB9JNM">
+    <meta name="keywords" content="Magnetic,Loop, Antenna, HB9ISP, Efficiency,Selfmade, HW1, HB9JNM">
 </head>
 <body>
 
-<h1>Magnetic Loop Antenna Selfmade hans1 draft HB9JNM</h1>
-
+<h1>Magnetic Loop Antenna Selfmade HW1 HB9JNM</h1>
 
 
 <p>
-Info: Homebrew loop. todo<br>
-Conductor: todo<br>
-Capacitor: todo<br>
-Environment: todo<br>
+    <a href="images/20261228_125752320_40m.jpg"><img class="overview-antenna-picture" src="images/20261228_125752320_40m.jpg"></a>
+</p>
+
+
+<p>
+Info: Homebrew rectangular loop made of copper strip with a variable air capacitor and coaxial cable as additional capacitor, 40 m to 160 m.<br>
+Conductor: Bent copper strip, 30 mm x 1 mm.<br>
+Capacitor: Variable air capacitor with a piece of coaxial cable connected in parallel, on 160 m also a copper-clad printed circuit board.<br>
+Environment: Indoors, mounted on the wall.<br>
+
+Thanks: Many thanks to Hans for the pleasant conversations and the cauliflower soup.<br>
 
 </p>
 
@@ -31,8 +37,18 @@ Environment: todo<br>
 <table class="compact">
     <tbody>
         
-        <tr>
-            <td colspan="3">Keine Banddaten vorhanden (s1p_results fehlt oder ist leer).</td>
+        <tr class="band-row">
+            <td>Band</td>
+            <td class="unit"></td>
+            
+            <td class="val">160m</td>
+            
+            <td class="val">80m</td>
+            
+            <td class="val">60m</td>
+            
+            <td class="val">40m</td>
+            
         </tr>
         
 
@@ -41,11 +57,27 @@ Environment: todo<br>
                 <td title="Center frequency of the considered band.">Frequency <i>f</i></td>
                 <td class="unit">MHz</td>
                 
+                    <td class="val" title="s1p model fit: 20261228_1419_zoom_1p8MHz_hans_holz.s1p">1.827</td>
+                
+                    <td class="val" title="s1p model fit: 20261228_1416_zoom_3p6MHz_hans_holz.s1p">3.582</td>
+                
+                    <td class="val" title="s1p model fit: 20261228_1412_zoom_5p3MHz_hans_holz.s1p">5.350</td>
+                
+                    <td class="val" title="s1p model fit: 20261228_1410_zoom_7p2MHz_hans_holz.s1p">7.178</td>
+                
             </tr>
         
             <tr>
                 <td title="C/λ = π·D·f/c — Loop circumference relative to wavelength. &lt; 0.1: electrically small, calculations reliable. 0.1–0.3: increasing deviation. &gt; 0.3: small-loop approximation questionable.">C/λ</td>
                 <td class="unit">1</td>
+                
+                    <td class="val" title="Computed: C/λ = π·D·f/c">0.03</td>
+                
+                    <td class="val" title="Computed: C/λ = π·D·f/c">0.06</td>
+                
+                    <td class="val" title="Computed: C/λ = π·D·f/c">0.09</td>
+                
+                    <td class="val" title="Computed: C/λ = π·D·f/c">0.12</td>
                 
             </tr>
         
@@ -53,11 +85,27 @@ Environment: todo<br>
                 <td title="Qualitative accuracy of the small-loop approximation based on C/λ.">Calculation accuracy</td>
                 <td class="unit"></td>
                 
+                    <td class="val" title="C/λ = 0.0312 &lt; 0.1: electrically small loop, small-loop approximation reliable.">accurate</td>
+                
+                    <td class="val" title="C/λ = 0.0612 &lt; 0.1: electrically small loop, small-loop approximation reliable.">accurate</td>
+                
+                    <td class="val" title="C/λ = 0.0915 &lt; 0.1: electrically small loop, small-loop approximation reliable.">accurate</td>
+                
+                    <td class="val clambda-0p1" title="C/λ = 0.1227 (0.1–0.2): minor deviations from small-loop model expected.">moderate</td>
+                
             </tr>
         
             <tr>
                 <td title="Intrinsic bandwidth of the resonant circuit, often similar to the bandwidth at SWR 2.62.">Intrinsic bandwidth <i>B</i><sub>int</sub></td>
                 <td class="unit">kHz</td>
+                
+                    <td class="val" title="s1p model fit: 20261228_1419_zoom_1p8MHz_hans_holz.s1p">33.1</td>
+                
+                    <td class="val" title="s1p model fit: 20261228_1416_zoom_3p6MHz_hans_holz.s1p">56.6</td>
+                
+                    <td class="val" title="s1p model fit: 20261228_1412_zoom_5p3MHz_hans_holz.s1p">87.6</td>
+                
+                    <td class="val" title="s1p model fit: 20261228_1410_zoom_7p2MHz_hans_holz.s1p">106.4</td>
                 
             </tr>
         
@@ -65,7 +113,7 @@ Environment: todo<br>
                 <td title="Source of the intrinsic bandwidth value.">Source of B<sub>int</sub></td>
                 <td class="unit"></td>
                 
-                    <td class="val merged" title="S-Parameters">S-Parameters</td>
+                    <td class="val merged" colspan="4" title="S-Parameters">S-Parameters</td>
                 
             </tr>
         
@@ -73,11 +121,15 @@ Environment: todo<br>
                 <td title="Equivalent diameter of the loop.">Loop diameter <i>D</i></td>
                 <td class="unit">m</td>
                 
+                    <td class="val merged" colspan="4" title="äquiv. Durchmesser = 2*sqrt(A/pi), rechteckiger Loop 1.9 m × 1.1 m">1.631</td>
+                
             </tr>
         
             <tr>
                 <td title="Equivalent conductor diameter of the loop.">Conductor diameter <i>d</i></td>
                 <td class="unit">m</td>
+                
+                    <td class="val merged" colspan="4" title="Not a physical dimension: d is chosen so that the equivalent circular loop D has the same inductance as the real rectangular loop (1.9 m × 1.1 m, copper strip 30 mm × 1 mm).">0.010</td>
                 
             </tr>
         
@@ -85,11 +137,15 @@ Environment: todo<br>
                 <td title="Number of loop turns.">Loop count <i>n</i></td>
                 <td class="unit">1</td>
                 
+                    <td class="val merged" colspan="4" title="">1</td>
+                
             </tr>
         
             <tr>
                 <td title="Calculated inductance of the loop.">Inductance <i>L</i></td>
                 <td class="unit">H</td>
+                
+                    <td class="val merged" colspan="4" title="Computed from geometry and measurement data.">5.31e-06</td>
                 
             </tr>
         
@@ -97,11 +153,27 @@ Environment: todo<br>
                 <td title="Required resonance capacitance at the band frequency.">Capacitance <i>C</i></td>
                 <td class="unit">pF</td>
                 
+                    <td class="val" title="Computed from geometry and measurement data.">1430</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">372</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">167</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">92.6</td>
+                
             </tr>
         
             <tr>
                 <td title="Unloaded Q factor, estimated from f / bandwidth.">Unloaded Q<sub>0</sub></td>
                 <td class="unit">1</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">55</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">63</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">61</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">67</td>
                 
             </tr>
         
@@ -109,11 +181,27 @@ Environment: todo<br>
                 <td title="Total damping resistance of the resonant circuit.">Damping resistance <i>R</i><sub>T</sub></td>
                 <td class="unit">Ohm</td>
                 
+                    <td class="val" title="Computed from geometry and measurement data.">1.104</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">1.888</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">2.922</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">3.548</td>
+                
             </tr>
         
             <tr>
                 <td title="Equivalent radiation resistance of the antenna.">Radiation resistance <i>R</i><sub>R</sub></td>
                 <td class="unit">Ohm</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">0.000188</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">0.00278</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">0.0139</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">0.0451</td>
                 
             </tr>
         
@@ -121,11 +209,27 @@ Environment: todo<br>
                 <td title="Loss resistance: R_T - R_R.">Loss resistance <i>R</i><sub>Loss</sub></td>
                 <td class="unit">Ohm</td>
                 
+                    <td class="val" title="Computed from geometry and measurement data.">1.104</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">1.886</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">2.908</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">3.503</td>
+                
             </tr>
         
             <tr>
                 <td title="Power towards the antenna feed point&lt;br&gt;(forward power after cable losses; a portion may be reflected due to SWR mismatch).">Power to antenna <i>P</i><sub>fwd</sub></td>
                 <td class="unit">W</td>
+                
+                    <td class="val" title="Hans transmits with up to 50 W">50</td>
+                
+                    <td class="val" title="Hans transmits with up to 50 W">50</td>
+                
+                    <td class="val" title="Hans transmits with up to 50 W">50</td>
+                
+                    <td class="val" title="Hans transmits with up to 50 W">50</td>
                 
             </tr>
         
@@ -133,11 +237,27 @@ Environment: todo<br>
                 <td title="Minimales SWR am Antennenfusspunkt.">swr_min_ant</td>
                 <td class="unit">1</td>
                 
+                    <td class="val" title="s1p measurement: 20261228_1419_zoom_1p8MHz_hans_holz.s1p">1.08</td>
+                
+                    <td class="val" title="s1p measurement: 20261228_1416_zoom_3p6MHz_hans_holz.s1p">1.07</td>
+                
+                    <td class="val" title="s1p measurement: 20261228_1412_zoom_5p3MHz_hans_holz.s1p">1.04</td>
+                
+                    <td class="val" title="s1p measurement: 20261228_1410_zoom_7p2MHz_hans_holz.s1p">1.05</td>
+                
             </tr>
         
             <tr>
                 <td title="Mismatch efficiency from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">eta<sub>SWR_ant</sub></td>
                 <td class="unit">%</td>
+                
+                    <td class="val" title="[20261228_1419_zoom_1p8MHz_hans_holz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">99.9</td>
+                
+                    <td class="val" title="[20261228_1416_zoom_3p6MHz_hans_holz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">99.9</td>
+                
+                    <td class="val" title="[20261228_1412_zoom_5p3MHz_hans_holz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">100.0</td>
+                
+                    <td class="val" title="[20261228_1410_zoom_7p2MHz_hans_holz_VALUES.py] Computed from swr_min_ant: eta = 4*SWR/(1+SWR)^2.">99.9</td>
                 
             </tr>
         
@@ -145,11 +265,27 @@ Environment: todo<br>
                 <td title="Power in antenna load: P_load = P_fwd * eta_SWR_ant.">Power antenna load <i>P</i><sub>load</sub></td>
                 <td class="unit">W</td>
                 
+                    <td class="val" title="[20261228_1419_zoom_1p8MHz_hans_holz_VALUES.py] Computed from P_fwd and swr_min.">50</td>
+                
+                    <td class="val" title="[20261228_1416_zoom_3p6MHz_hans_holz_VALUES.py] Computed from P_fwd and swr_min.">50</td>
+                
+                    <td class="val" title="[20261228_1412_zoom_5p3MHz_hans_holz_VALUES.py] Computed from P_fwd and swr_min.">50</td>
+                
+                    <td class="val" title="[20261228_1410_zoom_7p2MHz_hans_holz_VALUES.py] Computed from P_fwd and swr_min.">50</td>
+                
             </tr>
         
             <tr class="eff-row">
                 <td title="Total efficiency: (R_R / R_T) * eta_SWR_ant."><b>Antenna efficiency <i>η</i></b></td>
                 <td class="unit"><b>%</b></td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">0.017</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">0.147</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">0.474</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">1.27</td>
                 
             </tr>
         
@@ -157,11 +293,27 @@ Environment: todo<br>
                 <td title="Loop current at the reference power.">Loop current <i>I</i> rms</td>
                 <td class="unit">A</td>
                 
+                    <td class="val" title="Computed from geometry and measurement data.">6.72</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">5.14</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">4.14</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">3.75</td>
+                
             </tr>
         
             <tr>
                 <td title="Voltage across the loop at resonance.">Loop voltage <i>U</i><sub>loop</sub> rms</td>
                 <td class="unit">V</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">410</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">614</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">738</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">898</td>
                 
             </tr>
         
@@ -169,22 +321,425 @@ Environment: todo<br>
                 <td title="Magnetic dipole moment of the loop.">Magnetic dipole moment <i>m</i></td>
                 <td class="unit">A m²</td>
                 
+                    <td class="val" title="Computed from geometry and measurement data.">14.053</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">10.748</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">8.644</td>
+                
+                    <td class="val" title="Computed from geometry and measurement data.">7.843</td>
+                
+            </tr>
+        
+            <tr>
+                <td title="Direct link to calculator using the same parameters as this column.">Link to calculator</td>
+                <td class="unit"></td>
+                
+                    <td class="val" title="Open calculator with this band parameters."><a href="../../../index.html?D_m=1.6313&amp;d_m=0.0099&amp;n=1&amp;p_m=0.0&amp;f_Hz=1826759&amp;bw_Hz=33109&amp;Pfwd_W=50.0&amp;swr_min=1.0796" class="calculator-link">calculator</a></td>
+                
+                    <td class="val" title="Open calculator with this band parameters."><a href="../../../index.html?D_m=1.6313&amp;d_m=0.0099&amp;n=1&amp;p_m=0.0&amp;f_Hz=3581974&amp;bw_Hz=56617&amp;Pfwd_W=50.0&amp;swr_min=1.0717" class="calculator-link">calculator</a></td>
+                
+                    <td class="val" title="Open calculator with this band parameters."><a href="../../../index.html?D_m=1.6313&amp;d_m=0.0099&amp;n=1&amp;p_m=0.0&amp;f_Hz=5350191&amp;bw_Hz=87612&amp;Pfwd_W=50.0&amp;swr_min=1.0353" class="calculator-link">calculator</a></td>
+                
+                    <td class="val" title="Open calculator with this band parameters."><a href="../../../index.html?D_m=1.6313&amp;d_m=0.0099&amp;n=1&amp;p_m=0.0&amp;f_Hz=7177996&amp;bw_Hz=106385&amp;Pfwd_W=50.0&amp;swr_min=1.0468" class="calculator-link">calculator</a></td>
+                
             </tr>
         
     </tbody>
 </table>
 
 
+<h2>Build Details</h2>
+
+<figure>
+	<a href="images/20261228_125752320_40m.jpg"><img src="images/20261228_125752320_40m.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>The basic loop shape is a rectangle, 1.9 m high and 1.1 m wide.<br>
+		A copper strip, 30 mm x 1 mm, is bent around a wooden frame.<br>
+		The capacitor is mounted at the top, the coupling loop is at the bottom.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_130153599.jpg"><img src="images/20261228_130153599.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>The copper strip is fixed to the wooden frame with screws.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_130208692.jpg"><img src="images/20261228_130208692.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>The coupling loop is made of insulated solid copper wire (yellow), wire diameter 2.7 mm.<br>
+		Its average size is 800 mm wide and 530 mm high. It is tied to the wooden crossbar.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_130217084.jpg"><img src="images/20261228_130217084.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>The feed point of the coupling loop at the bottom of the frame.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_125815032.jpg"><img src="images/20261228_125815032.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>Homemade variable air capacitor, built with threaded rods and spacers.<br>
+		The two stator packets (left and right) are connected to the two ends of the loop. The rotor is not connected; the
+		two halves of the capacitor are in series, so no sliding contact is needed.<br>
+		The capacitor is tuned by hand using the red insulated shaft.<br>
+		At the bottom, a piece of coaxial cable is connected in parallel to the two stators as an additional
+		capacitor. The far end of the cable is open. A different length is used for each band.<br>
+		Black cable: probably RG58 (50 Ω, 101 pF/m). White cable: probably RG59 (75 Ω, 67 pF/m).</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_125759202.jpg"><img src="images/20261228_125759202.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>The capacitor hangs below the wooden frame. A flexible coupling connects the rotor to the red insulated shaft.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_131647624_80m.jpg"><img src="images/20261228_131647624_80m.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>Configuration for 80 m with 4.5 m of coaxial cable.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_132005219_160m.jpg"><img src="images/20261228_132005219_160m.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>Configuration for 160 m. A copper-clad printed circuit board and 4.2 m of coaxial cable are connected in parallel
+		to the variable capacitor.<br>
+		The copper area is 414 cm² according to the label on the board.</figcaption>
+</figure>
+
+<p>
+Estimated capacitance of the printed circuit board, assuming FR4 with ε<sub>r</sub> ≈ 4.8:<br>
+C = ε<sub>0</sub> ε<sub>r</sub> A / d = 8.854 pF/m · 4.8 · 0.0414 m² / 0.002 m ≈ 880 pF.
+</p>
+
+<table class="compact">
+	<tr>
+		<th>Band</th>
+		<th>Measured at</th>
+		<th>In parallel with the variable capacitor</th>
+		<th>C total<br>pF</th>
+		<th>C air capacitor<br>pF</th>
+		<th>C coax<br>pF</th>
+		<th>C pcb<br>pF</th>
+	</tr>
+	<tr>
+		<td>40 m</td>
+		<td>7.18 MHz</td>
+		<td>0.64 m coaxial cable (black)</td>
+		<td>93</td>
+		<td>28</td>
+		<td>65</td>
+		<td>-</td>
+	</tr>
+	<tr>
+		<td>60 m</td>
+		<td>5.35 MHz</td>
+		<td>1.65 m coaxial cable</td>
+		<td>167</td>
+		<td>≈ 0</td>
+		<td>171</td>
+		<td>-</td>
+	</tr>
+	<tr>
+		<td>80 m</td>
+		<td>3.58 MHz</td>
+		<td>4.5 m coaxial cable (white)</td>
+		<td>372</td>
+		<td>39</td>
+		<td>333</td>
+		<td>-</td>
+	</tr>
+	<tr>
+		<td>160 m</td>
+		<td>1.83 MHz</td>
+		<td>4.2 m coaxial cable (black) and printed circuit board</td>
+		<td>1430</td>
+		<td>28</td>
+		<td>434</td>
+		<td>968</td>
+	</tr>
+</table>
+<p>
+The capacitances are estimates. C total follows from the resonance frequency and the inductance L = 5.31 µH used in the
+efficiency table. C coax is
+calculated from the length and the probable cable type. C air capacitor is the remainder and includes stray capacitance.
+</p>
+<p>The approach with the coaxial cables is elegant: the cable is simply cut shorter until the frequency is right.</p>
+
+<figure>
+	<a href="../../shared/capacitor/capacitor_spacing.svg"><img src="../../shared/capacitor/capacitor_spacing.svg"
+			style="max-width: 300px; width: 100%; height: auto;"></a>
+</figure>
+
+<table class="table_capacitor_spacing">
+	<tr>
+		<td colspan="4">One half of the capacitor</td>
+	</tr>
+	<tr>
+		<td>Plate thickness</td>
+		<td>d<sub>p</sub></td>
+		<td>0.6</td>
+		<td>mm</td>
+	</tr>
+	<tr>
+		<td>Clearance</td>
+		<td>d<sub>c</sub></td>
+		<td>1.3</td>
+		<td>mm</td>
+	</tr>
+	<tr>
+		<td>Plate spacing</td>
+		<td>d<sub>s</sub> = 2 d<sub>c</sub> + d<sub>p</sub></td>
+		<td>3.2</td>
+		<td>mm</td>
+	</tr>
+	<tr>
+		<td>Stator plates</td>
+		<td>n<sub>s</sub></td>
+		<td>4</td>
+		<td></td>
+	</tr>
+	<tr>
+		<td>Rotor plates</td>
+		<td>n<sub>r</sub></td>
+		<td>5</td>
+		<td></td>
+	</tr>
+</table>
+<p>
+Total air gap for both capacitors in series: 2.6 mm.<br>
+Rule of thumb for dielectric strength: 3 kVp/mm.<br>
+U<sub>p</sub> = 7.8 kVp.<br>
+U<sub>rms</sub> = U<sub>p</sub> / √2 = 5.5 kV.
+</p>
+
 
 <h2>Environment</h2>
-Todo.
+<figure>
+	<a href="images/holz_wand.svg"><img src="images/holz_wand.svg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>The antenna is mounted indoors on a wall in a raised ground-floor apartment, between a concrete floor and a
+		concrete ceiling, with stone walls on both sides. The bottom of the loop is 0.32 m above the floor.<br>
+		Below the concrete floor there is another storey, the basement with the laundry room. The antenna is therefore
+		not directly above soil.<br>
+		Dimensions in mm.</figcaption>
+</figure>
+
+
+
+<h2>VNA measurements</h2>
+The antenna S11 parameters were measured with the NanoVNA-H4 Lee. <br>
+The following values were derived from these measurements.<br>
+Details on the measurement method can be found <a href="http://www.positron.ch/rf/vna_to_measure_loop_antenna/pdf/measure_a_magnetic_loop.pdf">here</a>.<br>
+
+<p><a href="../../shared/vna_schematic/fusspunkt_vna.svg"><img class="vna-calibration-picture" src="../../shared/vna_schematic/fusspunkt_vna.svg" alt="VNA calibration: fusspunkt_vna.svg"></a><br>
+The calibration of the VNA was done at the antenna feed point: green line.<br>
+Used cable: about 8 m RG58, no common-mode choke.<br>
+The cable attenuation alpha and the cable delay tau in the following table should therefore be small.</p>
+
+<table class="compact">
+    <thead>
+        <tr>
+            <th>File</th>
+            <th>model f0<br>MHz</th>
+            <th>model Bint<br>kHz</th>
+            <th>model alpha<br>db</th>
+            
+            <th>model_tau<br>ns</th>
+            
+            <th>SWR_min_vna</th>
+            <th>SWR_min_ant</th>
+            <th>eta SWR</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td>20261228_1410_zoom_7p2MHz_hans_holz_VALUES.py</td>
+            <td>7.178</td>
+            <td>106.4</td>
+            <td>0.000</td>
+            
+            <td>27.20</td>
+            
+            <td>1.05</td>
+            <td>1.05</td>
+            <td>0.999</td>
+        </tr>
+        
+        <tr>
+            <td>20261228_1412_zoom_5p3MHz_hans_holz_VALUES.py</td>
+            <td>5.350</td>
+            <td>87.6</td>
+            <td>0.000</td>
+            
+            <td>32.86</td>
+            
+            <td>1.04</td>
+            <td>1.04</td>
+            <td>1.000</td>
+        </tr>
+        
+        <tr>
+            <td>20261228_1416_zoom_3p6MHz_hans_holz_VALUES.py</td>
+            <td>3.582</td>
+            <td>56.6</td>
+            <td>0.029</td>
+            
+            <td>38.08</td>
+            
+            <td>1.07</td>
+            <td>1.07</td>
+            <td>0.999</td>
+        </tr>
+        
+        <tr>
+            <td>20261228_1419_zoom_1p8MHz_hans_holz_VALUES.py</td>
+            <td>1.827</td>
+            <td>33.1</td>
+            <td>0.054</td>
+            
+            <td>46.30</td>
+            
+            <td>1.08</td>
+            <td>1.08</td>
+            <td>0.999</td>
+        </tr>
+        
+    </tbody>
+</table>
 
 
 
 
+<p> </p>
+<p>The following diagrams: red points = measured values; green line = fitted model.</p>
+<table class="charts">
+    <thead>
+        <tr>
+            <th>Smith</th>
+            <th>SWR</th>
+            <th>Values</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr>
+            <td><h3>20261228_1410_zoom_7p2MHz_hans_holz</h3><a href="s1p_results/20261228_1410_zoom_7p2MHz_hans_holz_SMITH.svg"><img src="s1p_results/20261228_1410_zoom_7p2MHz_hans_holz_SMITH.svg" alt="20261228_1410_zoom_7p2MHz_hans_holz smith"></a></td>
+            <td><h3>20261228_1410_zoom_7p2MHz_hans_holz</h3><a href="s1p_results/20261228_1410_zoom_7p2MHz_hans_holz_SWR.svg"><img src="s1p_results/20261228_1410_zoom_7p2MHz_hans_holz_SWR.svg" alt="20261228_1410_zoom_7p2MHz_hans_holz swr"></a></td>
+            <td class="values-cell">
+                <h3>20261228_1410_zoom_7p2MHz_hans_holz</h3>
+                <table class="chart-values">
+                    <tbody>
+                        <tr><td>model_f0</td><td class="value">7.178</td><td class="unit">MHz</td></tr>
+                        <tr><td>model_Bint</td><td class="value">106.4</td><td class="unit">kHz</td></tr>
+                        <tr><td>model_alpha</td><td class="value">0.000</td><td class="unit">db</td></tr>
+                        
+                        <tr><td>model_tau</td><td class="value">27.20</td><td class="unit">ns</td></tr>
+                        
+                        <tr><td>SWR_min_vna</td><td class="value">1.05</td><td class="unit"></td></tr>
+                        <tr><td>SWR_min_ant</td><td class="value">1.05</td><td class="unit"></td></tr>
+                        <tr><td>eta_SWR_ant</td><td class="value">0.999</td><td class="unit"></td></tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><h3>20261228_1412_zoom_5p3MHz_hans_holz</h3><a href="s1p_results/20261228_1412_zoom_5p3MHz_hans_holz_SMITH.svg"><img src="s1p_results/20261228_1412_zoom_5p3MHz_hans_holz_SMITH.svg" alt="20261228_1412_zoom_5p3MHz_hans_holz smith"></a></td>
+            <td><h3>20261228_1412_zoom_5p3MHz_hans_holz</h3><a href="s1p_results/20261228_1412_zoom_5p3MHz_hans_holz_SWR.svg"><img src="s1p_results/20261228_1412_zoom_5p3MHz_hans_holz_SWR.svg" alt="20261228_1412_zoom_5p3MHz_hans_holz swr"></a></td>
+            <td class="values-cell">
+                <h3>20261228_1412_zoom_5p3MHz_hans_holz</h3>
+                <table class="chart-values">
+                    <tbody>
+                        <tr><td>model_f0</td><td class="value">5.350</td><td class="unit">MHz</td></tr>
+                        <tr><td>model_Bint</td><td class="value">87.6</td><td class="unit">kHz</td></tr>
+                        <tr><td>model_alpha</td><td class="value">0.000</td><td class="unit">db</td></tr>
+                        
+                        <tr><td>model_tau</td><td class="value">32.86</td><td class="unit">ns</td></tr>
+                        
+                        <tr><td>SWR_min_vna</td><td class="value">1.04</td><td class="unit"></td></tr>
+                        <tr><td>SWR_min_ant</td><td class="value">1.04</td><td class="unit"></td></tr>
+                        <tr><td>eta_SWR_ant</td><td class="value">1.000</td><td class="unit"></td></tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><h3>20261228_1416_zoom_3p6MHz_hans_holz</h3><a href="s1p_results/20261228_1416_zoom_3p6MHz_hans_holz_SMITH.svg"><img src="s1p_results/20261228_1416_zoom_3p6MHz_hans_holz_SMITH.svg" alt="20261228_1416_zoom_3p6MHz_hans_holz smith"></a></td>
+            <td><h3>20261228_1416_zoom_3p6MHz_hans_holz</h3><a href="s1p_results/20261228_1416_zoom_3p6MHz_hans_holz_SWR.svg"><img src="s1p_results/20261228_1416_zoom_3p6MHz_hans_holz_SWR.svg" alt="20261228_1416_zoom_3p6MHz_hans_holz swr"></a></td>
+            <td class="values-cell">
+                <h3>20261228_1416_zoom_3p6MHz_hans_holz</h3>
+                <table class="chart-values">
+                    <tbody>
+                        <tr><td>model_f0</td><td class="value">3.582</td><td class="unit">MHz</td></tr>
+                        <tr><td>model_Bint</td><td class="value">56.6</td><td class="unit">kHz</td></tr>
+                        <tr><td>model_alpha</td><td class="value">0.029</td><td class="unit">db</td></tr>
+                        
+                        <tr><td>model_tau</td><td class="value">38.08</td><td class="unit">ns</td></tr>
+                        
+                        <tr><td>SWR_min_vna</td><td class="value">1.07</td><td class="unit"></td></tr>
+                        <tr><td>SWR_min_ant</td><td class="value">1.07</td><td class="unit"></td></tr>
+                        <tr><td>eta_SWR_ant</td><td class="value">0.999</td><td class="unit"></td></tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><h3>20261228_1419_zoom_1p8MHz_hans_holz</h3><a href="s1p_results/20261228_1419_zoom_1p8MHz_hans_holz_SMITH.svg"><img src="s1p_results/20261228_1419_zoom_1p8MHz_hans_holz_SMITH.svg" alt="20261228_1419_zoom_1p8MHz_hans_holz smith"></a></td>
+            <td><h3>20261228_1419_zoom_1p8MHz_hans_holz</h3><a href="s1p_results/20261228_1419_zoom_1p8MHz_hans_holz_SWR.svg"><img src="s1p_results/20261228_1419_zoom_1p8MHz_hans_holz_SWR.svg" alt="20261228_1419_zoom_1p8MHz_hans_holz swr"></a></td>
+            <td class="values-cell">
+                <h3>20261228_1419_zoom_1p8MHz_hans_holz</h3>
+                <table class="chart-values">
+                    <tbody>
+                        <tr><td>model_f0</td><td class="value">1.827</td><td class="unit">MHz</td></tr>
+                        <tr><td>model_Bint</td><td class="value">33.1</td><td class="unit">kHz</td></tr>
+                        <tr><td>model_alpha</td><td class="value">0.054</td><td class="unit">db</td></tr>
+                        
+                        <tr><td>model_tau</td><td class="value">46.30</td><td class="unit">ns</td></tr>
+                        
+                        <tr><td>SWR_min_vna</td><td class="value">1.08</td><td class="unit"></td></tr>
+                        <tr><td>SWR_min_ant</td><td class="value">1.08</td><td class="unit"></td></tr>
+                        <tr><td>eta_SWR_ant</td><td class="value">0.999</td><td class="unit"></td></tr>
+                    </tbody>
+                </table>
+            </td>
+        </tr>
+        
+    </tbody>
+</table>
+
+
+<h2>Inductance</h2>
+
+<p>The main loop inductance is an important parameter because it directly affects the antenna efficiency calculation.
+<br>The inductance can be estimated from geometry (L). In general, an additional measurement is used as a cross-check, especially for non-circular loops where the geometric estimate is more difficult.</p>
+<h3>Inductance cross-check measurement</h3>
+
+<p>The resonance frequency of the LC circuit depends on L and C. Additional known capacitors are connected in parallel with the existing capacitor, and the new resonance frequency is measured.</p>
+
+<figure>
+	<img src="../../shared/inductivity/capacity_switch_concept.svg" alt="Capacitor switching concept" width="400">
+	<figcaption>Schematic of the switched capacitors</figcaption>
+</figure>
+
+<div class="inductivity-pictures"><figure><a href="images/20261228_133230439.jpg"><img class="inductivity-picture" src="images/20261228_133230439.jpg" alt="Inductivity picture: 20261228_133230439.jpg"></a></figure></div>
+<p class="section-label"> </p>
+<table class="compact"><tbody><tr><td>f<sub>NIX</sub></td><td class='val'>1.823886</td><td class='unit'>MHz</td><td>Resonance frequency with no additional capacitors connected.</td></tr><tr><td>f<sub>OFF</sub></td><td class='val'>1.822473</td><td class='unit'>MHz</td><td>Capacitors and switches are physically connected at the antenna capacitor.<br>A small parasitic capacitance from wiring and switches lowers the resonance frequency.</td></tr><tr><td>f<sub>100</sub></td><td class='val'>1.759597</td><td class='unit'>MHz</td><td>Resonance frequency with an additional 100 pF capacitor switched in.</td></tr><tr><td>f<sub>560</sub></td><td class='val'>1.528371</td><td class='unit'>MHz</td><td>Resonance frequency with an additional 560 pF capacitor switched in.</td></tr><tr><td>C<sub>100</sub></td><td class='val'>100.0</td><td class='unit'>pF</td><td>Additional capacitance used for the 100 pF branch.</td></tr><tr><td>C<sub>560</sub></td><td class='val'>579.0</td><td class='unit'>pF</td><td>Additional capacitance used for the 560 pF branch.</td></tr><tr><td>L</td><td class='val'><span class='hl-yellow'>5.309e-06</span></td><td class='unit'>H</td><td>Calculated from geometry of the main loop.</td></tr><tr><td>L<sub>100</sub></td><td class='val'><span class='hl-yellow'>5.548e-06</span></td><td class='unit'>H</td><td>Derived from the resonance frequencies f<sub>OFF</sub> and f<sub>100</sub><br>deviation +5% vs L</td></tr><tr><td>L<sub>560</sub></td><td class='val'><span class='hl-yellow'>5.557e-06</span></td><td class='unit'>H</td><td>Derived from the resonance frequencies f<sub>OFF</sub> and f<sub>560</sub><br>deviation +5% vs L</td></tr><tr><td>C<sub>NIX</sub></td><td class='val'>2.129e-12</td><td class='unit'>As/V</td><td>Derived from using L<sub>100</sub>, f<sub>OFF</sub>, and f<sub>NIX</sub><br>estimated parasitic capacitance of switches and wiring; expected value 1 ... 5 pF</td></tr></tbody></table><p>The maximum deviation between L and the capacitor-based L<sub>1x</sub> values is +5%. This is considered a small deviation and is accepted. L is used for the calculations of the antenna efficiency.</p>
 
 
 
+<h2>Final Remarks</h2>
+<p>The antenna works very well. Hans has made contacts all over the world with it.<br>
+He mostly uses FT8 or FT4, and occasionally SSB. He records all his contacts in a Microsoft Access database.</p>
+<p>The SWR is perfect on all measured bands (1.04 to 1.08 from 40 m to 160 m). Incredible!</p>
+<p>The antenna can be elegantly hidden behind the curtain.</p>
+<p>The efficiency is probably limited by dielectric losses in the additional capacitors (coaxial cable, printed circuit board) and by losses in the building.</p>
 
 <hr>
 <p>Overview of all Antennas with filter/selection: <a href="../../../index.html?page=compare">compare page</a><br>

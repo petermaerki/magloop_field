@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="585" viewBox="386 10 720 702">
+  <!-- scale: 25 units = 1 m, north is up -->
+  <rect x="386" y="10" width="720" height="702" fill="#ffffff"/>
+  <g stroke="#000000" stroke-width="3" stroke-linejoin="round">
+    <!-- probably underground garage, covered with soil -->
+    <path id="underground" fill="#f0f0f0" d="M169,493 L722,374 L808,431 L886,808 L322,930 L262,942 L236,814 L229,774 L106,800 L75,656 L195,625 Z"/>
+    <!-- houses -->
+    <path id="house" fill="#d3d3d3" d="M72,163 L625,47 L686,340 L158,452 L134,461 Z"/>
+    <path id="neighbour" fill="#d3d3d3" d="M864,513 L1159,453 L1196,629 L1180,633 L1221,831 L1240,829 L1276,1002 L980,1066 Z"/>
+  </g>
+  <!-- loop seen from above, length to scale (0.91 m), thickness exaggerated; perpendicular to the railing (33.3 deg) -->
+  <rect id="antenna" x="-3" y="-11.4" width="6" height="22.8" transform="translate(765 402.5) rotate(33.3)" fill="#ff7f00"/>
+  <circle id="antenna_marker" cx="765" cy="402.5" r="26" fill="none" stroke="#2fae2f" stroke-width="5"/>
+  <!-- section A-A (ISO 128): arrows show the viewing direction (south-east) and point to the cutting line -->
+  <g id="section" stroke="#c00000" fill="none" stroke-width="3">
+    <path d="M814.4,327.3 L781.5,377.4 M748.5,427.6 L715.6,477.7" stroke-dasharray="18 6 4 6"/>
+    <path d="M825.4,310.5 L814.4,327.3" stroke-width="6"/>
+    <path d="M788.1,290.8 L809.8,305.1"/>
+    <path d="M820.7,312.2 L810.6,298.4 L804.0,308.5 Z" fill="#c00000" stroke="none"/>
+    <path d="M704.6,494.5 L715.6,477.7" stroke-width="6"/>
+    <path d="M671.7,468.1 L693.4,482.3"/>
+    <path d="M704.3,489.5 L694.2,475.7 L687.6,485.7 Z" fill="#c00000" stroke="none"/>
+  </g>
+  <g font-family="sans-serif" font-size="30" font-weight="bold" fill="#c00000" text-anchor="middle">
+    <text x="774.7" y="292.0">A</text>
+    <text x="658.3" y="469.3">A</text>
+  </g>
+  <g id="labels" font-family="sans-serif" font-size="30" text-anchor="middle">
+    <text x="530" y="200"><tspan x="530" dy="0">building</tspan><tspan x="530" dy="36">3 storeys</tspan></text>
+    <text x="1000" y="570"><tspan x="1000" dy="0">building</tspan><tspan x="1000" dy="36">3 storeys</tspan></text>
+    <text x="965" y="365"><tspan x="965" dy="0">concrete pavers</tspan><tspan x="965" dy="36">5 m below loop</tspan></text>
+    <text x="590" y="585"><tspan x="590" dy="0">underground garage</tspan></text>
+  </g>
+  <g id="scale_bar" stroke="#000000" stroke-width="4" fill="none">
+    <path d="M410,685 H660 M410,672 V698 M660,672 V698"/>
+  </g>
+  <text x="535" y="670" font-family="sans-serif" font-size="30" text-anchor="middle">10 m</text>
+  <g id="north">
+    <path d="M1065,55 L1082,118 L1065,105 L1048,118 Z" fill="#000000"/>
+    <text x="1065" y="45" font-family="sans-serif" font-size="30" text-anchor="middle">N</text>
+  </g>
+</svg>

@@ -57,25 +57,25 @@
   <text transform="rotate(-90 25 135.0)" x="25" y="135.0" text-anchor="middle" font-size="15" font-family="Arial,sans-serif" fill="#222">η (Efficiency)</text>
   <g class="svg_series_0">
   <polyline points="363.14,180.85 426.46,167.72 486.64,92.64 530.85,129.00 559.09,59.90 587.91,20.43 614.07,22.99" fill="none" stroke="transparent" style="stroke-width: 12;" clip-path="url(#plotarea)"/>
-  <polyline points="363.14,180.85 426.46,167.72 486.64,92.64 530.85,129.00 559.09,59.90 587.91,20.43 614.07,22.99" fill="none" stroke="#802690" stroke-width="1.8" clip-path="url(#plotarea)"/>
-  <circle cx="363.14" cy="180.85" r="4" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="426.46" cy="167.72" r="4" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="486.64" cy="92.64" r="4" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="530.85" cy="129.00" r="4" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="559.09" cy="59.90" r="4" fill="white" stroke="#802690" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="587.91" cy="20.43" r="4" fill="white" stroke="#802690" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="614.07" cy="22.99" r="4" fill="white" stroke="#802690" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="363.14,180.85 426.46,167.72 486.64,92.64 530.85,129.00 559.09,59.90 587.91,20.43 614.07,22.99" fill="none" stroke="#6db3ff" stroke-width="1.8" clip-path="url(#plotarea)"/>
+  <circle cx="363.14" cy="180.85" r="4" fill="#6db3ff" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="426.46" cy="167.72" r="4" fill="#6db3ff" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="486.64" cy="92.64" r="4" fill="#6db3ff" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="530.85" cy="129.00" r="4" fill="#6db3ff" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="559.09" cy="59.90" r="4" fill="white" stroke="#6db3ff" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="587.91" cy="20.43" r="4" fill="white" stroke="#6db3ff" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="614.07" cy="22.99" r="4" fill="white" stroke="#6db3ff" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   <g id="highlight_overlay" pointer-events="none">
   <g class="hl_0" display="none">
-  <polyline points="363.14,180.85 426.46,167.72 486.64,92.64 530.85,129.00 559.09,59.90 587.91,20.43 614.07,22.99" fill="none" stroke="#802690" stroke-width="4" clip-path="url(#plotarea)"/>
-  <circle cx="363.14" cy="180.85" r="6" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="426.46" cy="167.72" r="6" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="486.64" cy="92.64" r="6" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="530.85" cy="129.00" r="6" fill="#802690" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="559.09" cy="59.90" r="6" fill="white" stroke="#802690" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="587.91" cy="20.43" r="6" fill="white" stroke="#802690" stroke-width="1" clip-path="url(#plotarea)"/>
-  <circle cx="614.07" cy="22.99" r="6" fill="white" stroke="#802690" stroke-width="1" clip-path="url(#plotarea)"/>
+  <polyline points="363.14,180.85 426.46,167.72 486.64,92.64 530.85,129.00 559.09,59.90 587.91,20.43 614.07,22.99" fill="none" stroke="#6db3ff" stroke-width="4" clip-path="url(#plotarea)"/>
+  <circle cx="363.14" cy="180.85" r="6" fill="#6db3ff" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="426.46" cy="167.72" r="6" fill="#6db3ff" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="486.64" cy="92.64" r="6" fill="#6db3ff" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="530.85" cy="129.00" r="6" fill="#6db3ff" stroke="white" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="559.09" cy="59.90" r="6" fill="white" stroke="#6db3ff" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="587.91" cy="20.43" r="6" fill="white" stroke="#6db3ff" stroke-width="1" clip-path="url(#plotarea)"/>
+  <circle cx="614.07" cy="22.99" r="6" fill="white" stroke="#6db3ff" stroke-width="1" clip-path="url(#plotarea)"/>
   </g>
   </g>
   <g id="labels_overlay">

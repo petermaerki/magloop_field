@@ -1,0 +1,165 @@
+{% set v = antenna.template_vars_dict %}
+<figure>
+	<a href="images/20261228_125752320_40m.jpg"><img src="images/20261228_125752320_40m.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>The basic loop shape is a rectangle, 1.9 m high and 1.1 m wide.<br>
+		A copper strip, 30 mm x 1 mm, is bent around a wooden frame.<br>
+		The capacitor is mounted at the top, the coupling loop is at the bottom.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_130153599.jpg"><img src="images/20261228_130153599.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>The copper strip is fixed to the wooden frame with screws.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_130208692.jpg"><img src="images/20261228_130208692.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>The coupling loop is made of insulated solid copper wire (yellow), wire diameter 2.7 mm.<br>
+		Its average size is 800 mm wide and 530 mm high. It is tied to the wooden crossbar.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_130217084.jpg"><img src="images/20261228_130217084.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>The feed point of the coupling loop at the bottom of the frame.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_125815032.jpg"><img src="images/20261228_125815032.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>Homemade variable air capacitor, built with threaded rods and spacers.<br>
+		The two stator packets (left and right) are connected to the two ends of the loop. The rotor is not connected; the
+		two halves of the capacitor are in series, so no sliding contact is needed.<br>
+		The capacitor is tuned by hand using the red insulated shaft.<br>
+		At the bottom, a piece of coaxial cable is connected in parallel to the two stators as an additional
+		capacitor. The far end of the cable is open. A different length is used for each band.<br>
+		Black cable: probably RG58 (50 Ω, 101 pF/m). White cable: probably RG59 (75 Ω, 67 pF/m).</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_125759202.jpg"><img src="images/20261228_125759202.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>The capacitor hangs below the wooden frame. A flexible coupling connects the rotor to the red insulated shaft.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_131647624_80m.jpg"><img src="images/20261228_131647624_80m.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>Configuration for 80 m with 4.5 m of coaxial cable.</figcaption>
+</figure>
+
+<figure>
+	<a href="images/20261228_132005219_160m.jpg"><img src="images/20261228_132005219_160m.jpg"
+			style="max-width: 400px; width: 100%; height: auto;"></a>
+	<figcaption>Configuration for 160 m. A copper-clad printed circuit board and 4.2 m of coaxial cable are connected in parallel
+		to the variable capacitor.<br>
+		The copper area is 414 cm² according to the label on the board.</figcaption>
+</figure>
+
+<p>
+Estimated capacitance of the printed circuit board, assuming FR4 with ε<sub>r</sub> ≈ {{v['eps_r_fr4']}}:<br>
+C = ε<sub>0</sub> ε<sub>r</sub> A / d = 8.854 pF/m · {{v['eps_r_fr4']}} · 0.0414 m² / 0.002 m ≈ {{v['c_pcb_estimated']}} pF.
+</p>
+
+<table class="compact">
+	<tr>
+		<th>Band</th>
+		<th>Measured at</th>
+		<th>In parallel with the variable capacitor</th>
+		<th>C total<br>pF</th>
+		<th>C air capacitor<br>pF</th>
+		<th>C coax<br>pF</th>
+		<th>C pcb<br>pF</th>
+	</tr>
+	<tr>
+		<td>40 m</td>
+		<td>{{v['f_40m']}} MHz</td>
+		<td>{{v['coax_m_40m']}} m coaxial cable (black)</td>
+		<td>{{v['c_total_40m']}}</td>
+		<td>{{v['c_air_40m']}}</td>
+		<td>{{v['c_coax_40m']}}</td>
+		<td>-</td>
+	</tr>
+	<tr>
+		<td>60 m</td>
+		<td>{{v['f_60m']}} MHz</td>
+		<td>{{v['coax_m_60m']}} m coaxial cable</td>
+		<td>{{v['c_total_60m']}}</td>
+		<td>{{v['c_air_60m']}}</td>
+		<td>{{v['c_coax_60m']}}</td>
+		<td>-</td>
+	</tr>
+	<tr>
+		<td>80 m</td>
+		<td>{{v['f_80m']}} MHz</td>
+		<td>{{v['coax_m_80m']}} m coaxial cable (white)</td>
+		<td>{{v['c_total_80m']}}</td>
+		<td>{{v['c_air_80m']}}</td>
+		<td>{{v['c_coax_80m']}}</td>
+		<td>-</td>
+	</tr>
+	<tr>
+		<td>160 m</td>
+		<td>{{v['f_160m']}} MHz</td>
+		<td>{{v['coax_m_160m']}} m coaxial cable (black) and printed circuit board</td>
+		<td>{{v['c_total_160m']}}</td>
+		<td>{{v['c_air_160m']}}</td>
+		<td>{{v['c_coax_160m']}}</td>
+		<td>{{v['c_pcb_160m']}}</td>
+	</tr>
+</table>
+<p>
+The capacitances are estimates. C total follows from the resonance frequency and the inductance L = {{v['L_uH']}} µH used in the
+efficiency table. C coax is
+calculated from the length and the probable cable type. C air capacitor is the remainder and includes stray capacitance.
+</p>
+<p>The approach with the coaxial cables is elegant: the cable is simply cut shorter until the frequency is right.</p>
+
+<figure>
+	<a href="../../shared/capacitor/capacitor_spacing.svg"><img src="../../shared/capacitor/capacitor_spacing.svg"
+			style="max-width: 300px; width: 100%; height: auto;"></a>
+</figure>
+
+<table class="table_capacitor_spacing">
+	<tr>
+		<td colspan="4">One half of the capacitor</td>
+	</tr>
+	<tr>
+		<td>Plate thickness</td>
+		<td>d<sub>p</sub></td>
+		<td>{{v['d_p']}}</td>
+		<td>mm</td>
+	</tr>
+	<tr>
+		<td>Clearance</td>
+		<td>d<sub>c</sub></td>
+		<td>{{v['d_c']}}</td>
+		<td>mm</td>
+	</tr>
+	<tr>
+		<td>Plate spacing</td>
+		<td>d<sub>s</sub> = 2 d<sub>c</sub> + d<sub>p</sub></td>
+		<td>{{v['d_s']}}</td>
+		<td>mm</td>
+	</tr>
+	<tr>
+		<td>Stator plates</td>
+		<td>n<sub>s</sub></td>
+		<td>4</td>
+		<td></td>
+	</tr>
+	<tr>
+		<td>Rotor plates</td>
+		<td>n<sub>r</sub></td>
+		<td>5</td>
+		<td></td>
+	</tr>
+</table>
+<p>
+Total air gap for both capacitors in series: {{v['gap_total']}} mm.<br>
+Rule of thumb for dielectric strength: 3 kVp/mm.<br>
+U<sub>p</sub> = {{v['u_p']}} kVp.<br>
+U<sub>rms</sub> = U<sub>p</sub> / √2 = {{v['u_rms']}} kV.
+</p>

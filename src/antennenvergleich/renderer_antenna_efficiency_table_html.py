@@ -23,7 +23,9 @@ def _fmt_pico(v: float) -> str:
     places = max(0, 3 - value.adjusted() - 1)
     q = Decimal("1").scaleb(-places)
     rounded = value.quantize(q, rounding=ROUND_HALF_UP)
-    text = format(rounded, "f").rstrip("0").rstrip(".")
+    text = format(rounded, "f")
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
     if text in {"-0", ""}:
         text = "0"
     return text
