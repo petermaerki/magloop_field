@@ -54,7 +54,7 @@ _HANS_L_H = _l_rechteck_H(
 
 
 ANTENNENDATEN = Antenna(
-    ctl_draft=True,
+    # ctl_draft=True,
     dashed=False,
     selection_brand="Selfmade",
     selection_location="HB9JNM",

@@ -4,7 +4,7 @@ from antennenvergleich.constants import HB9JNM, MFJ_1786_HB9JNM
 from antennenvergleich.datatypes import Antenna
 
 ANTENNENDATEN = Antenna(
-    ctl_draft=True,
+    # ctl_draft=True,
     dashed=False,
     selection_brand="MFJ",
     selection_location="HB9JNM",
